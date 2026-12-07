@@ -7,7 +7,7 @@
     "run_id": "glossary_batch_laravel_vue_full_stack_developer",
     "prompt_version": "05_glossary_pass_a@v1",
     "model": "none",
-    "generated_at": "2026-11-26T04:59:53.805527+00:00",
+    "generated_at": "2026-12-07T16:35:28.691353+00:00",
     "source_snapshot_id": "glossary_batch_laravel_vue_full_stack_developer",
     "parent_artifact_hashes": {
       "coverage_briefs.json": "084071c6697d817c47997e1c54eadd9d99ad6c22249ce7423795da34fa92b22d",
@@ -60,7 +60,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Work through a supplied change request for photo 12. First ask whether the client wants the collection or one identified resource: this case concerns one photo. Then ask which operation is intended: changing it selects PUT/PATCH at /photos/{photo}, not POST at the collection URL. Finally, copy the specified success and non-success statuses into the contract. Repeat that reasoning for a new-photo request and the answer changes to POST at /photos. Writing those decisions in separate columns makes it possible to check method, URL and outcome independently. Do not choose an exact success status just from the fact that success belongs to 200\u2013299; the supplied endpoint contract must state which success outcome is expected.",
+          "content": "For a change to photo 12, check that the contract selects PUT/PATCH at the identified-resource URL and states the expected success and non-success statuses.",
           "fact_ids": [
             "f1",
             "f2",
@@ -193,7 +193,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "For a second trace, let key contain \u2018subtitle\u2019. If subtitle was explicitly assigned null, record[key] reads null. If that property was never assigned, the same lookup returns undefined. Assigning a value to that absent property creates it. Now distinguish this property assignment from replacing record itself: a const binding permits the former object change but prevents the latter binding reassignment. In supplied data-handling code, annotate each assignment with what it targets. Does it target the binding, a named property, or a nested object's property? That question keeps the const rule and the absent-property rule from being blended into a vague claim that the entire record is fixed.",
+          "content": "For each assignment, check whether it targets the const binding itself or an object property: the binding cannot be reassigned, but the property can change.",
           "fact_ids": [
             "f1",
             "f2",
@@ -328,7 +328,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Review the example as five assignment-and-inspection pairs rather than one undifferentiated record. Quantity is a whole number, price is a floating-point number, title is text, published is a boolean, and subtitle is null. Then change only the quantity assignment to quoted text. The variable name is unchanged, but the value and its runtime type are different. Use the paired var_dump inspections to make that contrast explicit. This gives you a method for tracing supplied PHP values: identify the most recent assignment, inspect its value and type, and avoid inferring type solely from the name chosen for the variable. A name such as quantity does not replace inspection of the value it currently holds.",
+          "content": "Check each supplied assignment with var_dump($value) to inspect its value and type rather than treating all the record's values as one type.",
           "fact_ids": [
             "f1",
             "f2",
@@ -399,7 +399,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Check two supplied integration requirements side by side. Requirement A identifies the product's own browser SPA and API under a shared top-level domain. Record \u2018cookie-based Laravel session\u2019 as the choice. Requirement B identifies a third-party client; record \u2018bearer API token in Authorization\u2019. The distinction is the chosen client model and its stated scope, not whether the API exposes resources. This decision does not claim to complete configuration, CSRF setup or protected-route enforcement. It simply tells later work which authentication model must be implemented. If a requirement does not meet the stated first-party shared-domain case, do not quietly reuse that case's choice without resolving the requirement.",
+          "content": "Check whether the supplied client is the first-party SPA under the shared top-level domain or a third-party client before choosing cookie-based sessions or bearer tokens.",
           "fact_ids": [
             "f1",
             "f2",
@@ -470,7 +470,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Take the supplied nested markup and mark each ordinary opening tag with its matching closing tag. The innermost open element should close first. An overlap is visible when an outer closing tag appears while an inner ordinary element is still open. Next, inspect the opening tags alone for attributes: their name=\"value\" pairs belong there, separated by spaces, not in the element's content. Finally, isolate void elements such as img so they are not incorrectly put through the ordinary wrapped-content pattern. This review separates three checks that are easy to confuse when scanning markup quickly: ordinary pairing, legal nesting and attribute placement. It is a structural trace of supplied elements, not an assumption that all HTML elements have closing tags.",
+          "content": "Check the supplied nested markup by pairing each ordinary opening tag with its closing tag, rather than treating a void element as another paired element.",
           "fact_ids": [
             "f1",
             "f2",
@@ -541,7 +541,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Use three supplied inputs to test the decision. With numeric 200, the strict status === 200 predicate matches. With text '200', that same strict comparison does not convert the value to make it match. With another numeric status, follow the next else-if predicate, and if no earlier predicate matches, follow else. For a compound boolean predicate, separately record each boolean component before applying &&, || or !. This makes it clear whether an unexpected branch comes from a type mismatch, a particular component predicate or the order of alternatives. Keep the selected body's behavior separate from the predicate that selected it: the conditional determines which body runs, while the exercise supplies what that body does.",
+          "content": "Check the selected branch against the required outcome for inputs matching the first condition, only a later condition, and no condition.",
           "fact_ids": [
             "f1",
             "f2",
@@ -613,7 +613,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "In a supplied callback trace, label three sets of names: the enclosing function's locals, the nested helper's parameters and the helper's own locals. A helper read can then be located in one of those sets. If it reads the enclosing title, that is access to enclosing scope, not evidence that title is global. If it creates a helper-only local, that local remains inside the helper's scope. Finally follow the return at each boundary: the outer function may return a function value, and the helper may later return a result when invoked. This distinction explains why the arguments supplied to the eventual callback and the local state it can already access are different sources of values.",
+          "content": "Check which names in the nested callback belong to the enclosing scope and which are the callback's own parameters or locals.",
           "fact_ids": [
             "f1",
             "f2",
@@ -684,7 +684,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "For a supplied controller-generation task, keep a short evidence trail. The list output establishes that the command is available; help establishes the argument and option form; the make:controller invocation requests the named artifact. If the requested artifact name changes from PhotoController to another supplied name, change that argument, not the command's purpose. If the development task itself changes, go back to command discovery and help. This prevents memorizing one invocation as a universal project operation. The completed trace ends at controller artifact generation. It does not infer routes, database work or public endpoint responses from a file being generated, because those are not outcomes this command-selection concept teaches.",
+          "content": "Check command availability and argument form with list and help before requesting the supplied controller artifact; generation alone does not establish routes or endpoint responses.",
           "fact_ids": [
             "f1",
             "f2",
@@ -753,7 +753,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "For a nested record, trace the outer key first and then the inner key. If owner selects a nested array and name selects an entry inside it, the second bracket access applies to that inner array. For result construction, inspect whether the left side has a named key or empty brackets. A named title key can be inserted or replaced; empty brackets append another value. These differences can be checked on a tiny supplied example before following a larger handler. Draw the array before and after each assignment, preserving the distinction between a record's named fields and a list of records. This stays within PHP arrays rather than assuming an object-property syntax for array access.",
+          "content": "For a nested lookup, check the outer and inner keys separately against the supplied chained bracket access.",
           "fact_ids": [
             "f1",
             "f2",
@@ -826,7 +826,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Test the supplied numeric boundary at the value immediately on the boundary as well as a value on either side. At a maximum of 5, <= 5 includes 5 and < 5 does not. Next, test the grouped boolean decision with one true and one false component: && requires both, whereas || requires at least one. Separately inspect strict comparisons using equal-looking values of different types. These three traces answer different questions: whether the boundary is inclusive, whether the eligibility rule combines requirements or alternatives, and whether values and types both match. Parentheses make the intended boolean grouping explicit, so read that grouping before assigning the combined predicate its result.",
+          "content": "Check the supplied numeric condition at the boundary and on either side, keeping value comparison distinct from strict type-and-value comparison.",
           "fact_ids": [
             "f1",
             "f2",
@@ -897,7 +897,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Check the caption connection in both files. In the HTML, the value of class is caption. In the stylesheet, the selector begins .caption. If you see Caption in one place and caption in the other, correct the mismatch rather than guessing that an unrelated declaration is the cause. Once the names match, inspect the external link to styles.css, save and refresh to check the supplied styling. Each observation answers a separate question: which elements the class selector matches, whether the declarations are written in a rule, and whether the page is attached to the external stylesheet. Keep the desired property values supplied by the exercise; the trace is about correctly applying those declarations.",
+          "content": "If the caption styling is missing, check the case-sensitive class/selector match and the link to styles.css, then save and refresh.",
           "fact_ids": [
             "f1",
             "f2",
@@ -914,10 +914,10 @@
         }
       ],
       "video_need": {
-        "level": "HIGH",
-        "reason": "CSS class selectors and declarations from a supplied style brief: An end-to-end tool demonstration makes the command or configuration change and its observable verification easier to follow.",
+        "level": "LOW",
+        "reason": "Class-selector syntax and external stylesheet attachment are adequately explained in text. Seeing the caption styling after save and refresh offers only a small before/after confirmation of the class and stylesheet connection.",
         "preferred_visual_modes": [
-          "screen_demo"
+          "annotated_ui"
         ]
       },
       "teaching_notes": [
@@ -1019,7 +1019,7 @@
         {
           "id": "tb4",
           "purpose": "example",
-          "content": "Suppose the supplied records have titles Harbour and Market. Index 0 identifies the first record and length reports the collection size. A map callback that returns each record's title produces a new array containing those titles. A filter predicate that matches only the Harbour record produces a new array containing that selected element. The source array need not be replaced to create either derived array. However, inspect the callback itself: if a map callback assigns a new title into the record object it receives, building a new result array has not prevented that object mutation. To keep source records unchanged, avoid such writes. Trace the result array and the source objects as separate things rather than assuming \u2018new array\u2019 answers every mutation question.",
+          "content": "Use this two-record input and callbacks that only read its records:\n\n```javascript\nconst records = [{ title: \"Harbour\" }, { title: \"Market\" }];\nfunction titleOf(record) { return record.title; }\nfunction isHarbour(record) { return record.title === \"Harbour\"; }\nconst titles = records.map(titleOf);\nconst selected = records.filter(isHarbour);\n```\n\nrecords[0] is the Harbour record and records.length is 2. titles is [\"Harbour\", \"Market\"]: map collects each titleOf result in a new array. selected is [{ title: \"Harbour\" }]: filter retains the element for which isHarbour returns true. records remains [{ title: \"Harbour\" }, { title: \"Market\" }], because these callbacks do not write into either record. The source array need not be replaced to produce either result. A different map callback that assigns record.title would mutate the received object despite map building a new result array; check the source objects as well as the result array.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1030,7 +1030,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Track source and result explicitly for the two-record array. Mapping titles yields two returned title values; filtering by one title retains the corresponding record element. Now inspect a callback that writes into a received record object. That write concerns the source object even if map returns a newly built array. To reason about nonmutating derivation, check both whether the array result is new and whether callbacks avoid source-object writes. A source array that still has its original identity is not enough evidence that all its records are unchanged. This is why the same example should be traced at the collection level and at the record-object level, not just by counting the length of the returned array.",
+          "content": "Check both the derived array and the source records: a new map result does not prove that its callback avoided source-object writes.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1104,7 +1104,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Draw the fulfilled and rejected paths for the supplied dependency. In the fulfilled path, the awaited record becomes available and only then does the title-dependent step proceed. In the rejected path, control reaches the matching catch or propagates failure to the caller; the success-dependent result is not available. Finally look one boundary outward: does the enclosing helper return or await the dependent work? If it merely starts the work, its own completion no longer represents completion of that dependency. This outer check is as important as seeing await inside a nested operation. The aim is a complete chain in which each caller can track the work it depends on, not isolated use of asynchronous keywords.",
+          "content": "Check the fulfilled and rejected paths separately, following each awaited dependency before the next dependent operation.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1175,7 +1175,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace two supplied module interfaces. In the named-export case, identify the exported binding helper and match import { helper } to it at the given module path. In the default-export case, the consumer uses no braces and may assign the default export a local name. The path identifies which module is read; braces and the name identify the export form expected there. Check all three before changing the helper implementation. This trace does not add a separate module-loading configuration rule: it explains the named-versus-default syntax supplied in the brief. A consumer choosing a local default-import name does not thereby create a named export of that name in the source file.",
+          "content": "Check the module path, exported name and named-versus-default import form before changing the helper implementation.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1307,7 +1307,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Follow the supplied target settings from configuration to deployment values. Check the selected database connection and its host, port, database and credentials in the intended configuration. Then compare external environment values with .env, since external values can override that file. Review .env.example separately: it should provide placeholders, not target secrets. Finally confirm APP_DEBUG=false for public production error output. These are different checks even though they all concern environment preparation. A correct example template does not prove the target database settings are correct, and a correct database connection does not by itself settle whether public debug details are disabled.",
+          "content": "Check the selected database connection and its host, port, database and credentials against the supplied production configuration.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1378,7 +1378,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Give the same chain three inputs: one matching if, one matching only an elseif, and one matching none of them. Mark the selected body for each input and compare it with the supplied outcome requirement. The first true alternative determines the selected branch; else supplies the remaining case. If two supplied conditions could both be true, order matters in the chain because earlier matching alternatives prevent later alternatives from being selected. Review that order against the requirement rather than treating each branch as an independent test. This walkthrough is about selecting the body, so it does not introduce unrelated operations inside the branch.",
+          "content": "When two conditions could both be true, check their order against the required outcome: only the first matching branch is selected.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1438,7 +1438,7 @@
         {
           "id": "tb4",
           "purpose": "example",
-          "content": "Consider a supplied helper with an int input and an int return contract. Its declaration follows function name(int $input): int, and return passes the result to the caller and ends the function. If the contract allows a missing integer, ?int permits int or null. Now check the file making the call: scalar types can be coerced by default, while declare(strict_types=1) enables strict scalar typing for calls from that file. Preserve the documented exception that an int is accepted for a float declaration. To review a helper, record the input contract, whether null is permitted, the calling file's scalar-typing mode, and the return value. An untyped function with no returned value returns null; that is a different case from a declared int result.",
+          "content": "Here is a small helper whose parameter and result are both integers. The declaration and calls below are in the same calling file:\n\n```php\n<?php\ndeclare(strict_types=1);\nfunction quantity(int $input): int {\n    return $input;\n}\nquantity(12);\n// Try each invalid call separately:\n// quantity(\"12\");\n// quantity(null);\n```\n\nquantity(12) accepts the integer and returns 12; return passes it to the caller and ends the function. With strict scalar typing enabled in this calling file, quantity(\"12\") does not satisfy the int parameter contract even though the string looks numeric. quantity(null) also does not satisfy that contract: int is not nullable, whereas ?int would permit null. Without strict scalar typing in the calling file, scalar values can be coerced by default; the calling file's setting therefore belongs in the review, not just the function declaration. The stated strict-mode exception is int accepted for a float declaration, not a string accepted for this int parameter.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1449,7 +1449,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace the function contract from the calling file through the result. First list the declared parameter types and whether a nullable declaration permits null. Next note whether the calling file enables strict scalar typing or uses default scalar coercion. Preserve the stated acceptance of int for a float declaration under strict scalar typing. Then follow return: it sends the result to the caller and ends the function. An untyped no-return function yields null, which is not a reason to assume an int return contract can omit its result. Keeping the input boundary and return boundary separate helps identify which part of a supplied function contract a value must satisfy.",
+          "content": "Check the parameter and return contracts separately, recording whether null is permitted and whether the calling file enables strict scalar typing.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1584,7 +1584,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace a relevant failure message through the selected logging channel and its minimum severity. Compare that threshold with the supplied production requirement, then inspect which channels the stack combines. Public debug output remains disabled independently of that internal logging choice. Finally examine message content and any exposed logging events for sensitive information. This separates useful internal failure evidence from public error presentation rather than assuming either boundary protects the other automatically. A channel configuration should retain the failures the task needs without turning the log itself into a place for credentials or other sensitive data.",
+          "content": "Check the selected logging channel and severity threshold against the production requirement, and inspect message content for sensitive information independently of public debug settings.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1657,7 +1657,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace two object creations with distinct supplied constructor inputs. Mark which property initialization belongs to each instance. When an instance method accesses $this->property, use the state of the object on which the method was invoked, not whichever constructor call appeared most recently in the file. Then follow $object->method(...) from the external variable to the target instance's behavior. This separates the class as a definition from each object as an instance with initialized state. The exercise can supply the method's body; the important trace here is how constructor arguments, properties, $this and instance method invocation connect without treating all instances as one shared object.",
+          "content": "When a method reads $this->property, check the state of the instance receiving the call, not the most recently constructed object.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1728,7 +1728,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Write the accumulator's values alongside each visit: initial 0, then 2 after the first value, then 5 after the second. If it were initialized again in each loop body, it would not carry the intended summary across visits. For a keyed result, write the current key beside the current value and use the key-and-value foreach form. Finally distinguish changing the loop variable from reference-based source editing: the ordinary value form is not a reference to the original element.",
+          "content": "Check that the accumulator is initialized before the loop rather than reset on each visit, so the supplied values 2 and 3 produce the intended total 5.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1860,7 +1860,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Read the supplied .vue file by role. Find the script setup section and its top-level bindings, then locate the template's use of one of those bindings. Inspect the optional style block separately as CSS. If a title is not available where expected, start by checking whether its declaration belongs to the stated top-level script-setup binding pattern. This review does not require learning every directive at once: it establishes the structure into which those later bindings and interactions fit.",
+          "content": "If a template binding is unavailable, check whether its declaration is a top-level binding in the supplied script setup section.",
           "fact_ids": [
             "f1",
             "f2",
@@ -1933,7 +1933,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare a read and create request built by the same wrapper. The read uses GET and no body. The create sets its method, JSON content type and serialized payload body. Both use the shared request interface and return asynchronous work to the caller. For the expected JSON response, follow the Response into awaited response.json and then the returned parsed data. These are distinct values at distinct stages; the serialized outgoing body is not the parsed incoming result. This concept traces the intended successful JSON path, leaving status and rejection handling to their explicit request-failure boundary.",
+          "content": "Check that the wrapper returns the awaited parsed response data, not the outgoing serialized body or the Response object itself.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2066,7 +2066,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "For the same route, draw an accepted and rejected request. Both enter Laravel's request-handling process, but only the accepted one passes assigned middleware and reaches the handler. Follow its returned response through the middleware chain and back to the browser. The rejected request stops at the request-check boundary instead. This comparison gives meaning to the lifecycle stages: handler-side evidence belongs to a path that reached the handler, while an earlier rejection can still produce a browser response. When locating a supplied failed trace, mark the last stage supported by evidence rather than assuming a particular error must have arisen in the controller.",
+          "content": "For a failed request, check the last lifecycle stage supported by the supplied evidence rather than assuming the handler was reached.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2188,7 +2188,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Review the supplied migration in two directions. In up, identify the resulting table and columns and the foreign key reference. In down, identify the operations that reverse that change. After application with migrate, the relevant outstanding migrations have been applied. Before rollback, inspect which files belong to the latest batch, since that command may reverse several files. Do not read an individual file's down method as proof that the command will affect that file alone. This keeps schema-change reasoning separate from batch-level operation and keeps the documented integrity constraint distinct from simply giving a field the name user_id.",
+          "content": "Before rollback, check the latest migration batch rather than assuming that one file's down method describes the command's entire effect.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2262,7 +2262,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace a matching failure, a nonmatching failure and normal completion through the same try/catch boundary. A matching catch handles its throwable; a nonmatching throwable continues outward, with finally still running as control leaves. A return from finally can override an earlier return from try or catch. Therefore, \u2018finally runs\u2019 is not a promise that it merely performs cleanup while preserving an earlier returned result. Keep that warning separate from the propagation trace. It explains why a finally body must be read, not mentally skipped as automatically harmless cleanup.",
+          "content": "Check the finally body for a return that could override the earlier try or catch result; running finally does not guarantee that result is preserved.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2333,7 +2333,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare two supplied implementing classes against the same interface. For each required public method, check that the class provides a compatible signature. Then inspect the caller's dependency type: it should express the interface so either conforming implementation can be substituted without rewriting that dependency. This trace distinguishes shared contract from interchangeable names; compatibility is established by the declared implementation and methods, not merely by two classes performing similar-looking work.",
+          "content": "Check each implementing class's required public methods and compatible signatures before treating it as a substitute for the interface-typed dependency.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2527,7 +2527,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Pair the supplied listener registration and removal visibly. Mark the listener registered after initial rendering in onMounted, then find removal of that same listener in onUnmounted. Also locate hook registration during synchronous setup, so the component association is explicit. The trace follows one side effect through its component lifetime rather than assuming cleanup from the presence of any unmount hook.",
+          "content": "Check that onUnmounted removes the same listener registered in onMounted, with both hooks registered during synchronous setup.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2599,7 +2599,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Track a title update under both representations. With a ref, the script assignment targets title.value and the top-level template reads its unwrapped value. With a reactive record, the script targets a property on the proxy. Now compare a local primitive value taken by destructuring: assigning or reading that local does not preserve the original property connection. Likewise, replacing the reactive object breaks the original connection. Annotate the target of each supplied assignment before deciding whether it follows the reactive representation's rules. A value looking identical immediately after creation does not establish that it will remain connected during later changes.",
+          "content": "Check each assignment's target: a ref's .value, a reactive proxy property, a disconnected destructured primitive, or replacement of the reactive object.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2673,7 +2673,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace a supplied /photos destination from its route record to the matched component displayed through RouterView. Verify app.use(router) occurs before mount. Then compare a RouterLink click to router.push of that destination: one expresses a declarative navigation link and the other performs programmatic navigation. Both depend on the configured destination mapping. This trace concerns client navigation, so direct nested URL hosting is not inferred from it.",
+          "content": "Check that the destination maps to the intended component through RouterView and that app.use(router) occurs before mount.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2746,7 +2746,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "For a supplied 422 case, write down \u2018Response received\u2019 before reading the field-error body. That outcome belongs to HTTP-response handling, not to the path where the fetch operation rejected. For a transport or parsing rejection, write down the try/catch boundary instead. An ok check identifies 200\u2013299 success before treating a body as successful data. This separation makes the caller's choices explicit even if several cases ultimately display error feedback. Similar screen appearance does not make a received HTTP status and a rejected asynchronous operation the same event.",
+          "content": "For a supplied 422, check HTTP-response handling separately from fetch rejection; a received non-success Response is not the same event as a rejected operation.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2883,7 +2883,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace an existing record update in order. Find retrieves by primary key; fill applies permitted mass-assignment input to the instance; save persists the changes. The allowlist should contain the editable title but not the protected ownership field. Now compare a create operation, which inserts and returns a model, and a delete operation, which removes its stored record. These are different persistence operations, not variations of one generic assignment. Check the submitted attribute set against $fillable before following either create or fill so an unexpected protected field is not accidentally made assignable.",
+          "content": "Check submitted attributes against $fillable before create or fill, so an unexpected protected field is not made assignable.",
           "fact_ids": [
             "f1",
             "f2",
@@ -2959,7 +2959,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Put the supplied contract beside route:list. Compare method first, public URI second and controller action third. A route declared as /user inside routes/api.php has /api/user as its default public address. That prefix transformation belongs in the comparison. If the method or path is wrong, do not infer that changing the controller's response will make the request target the right registered operation.",
+          "content": "Compare the contract's method, public URI and controller action with route:list, including the default /api prefix for routes/api.php.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3097,7 +3097,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Inspect the supplied public API address as a client-exposed build value. Its VITE_ name makes it available through import.meta.env under the default prefix rule; its value remains a string. If another supplied custom value looks like false or a number, do not assume its textual appearance changes that representation. Next ask whether each value is suitable for embedding in delivered client code. A public address fits this example, while a private key or password does not. This trace explains exposure and representation without introducing an extra conversion operation or pretending that an environment file makes client-embedded values secret.",
+          "content": "Check the supplied public API address as a client-exposed build value rather than as a place for private credentials.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3150,11 +3150,12 @@
         {
           "id": "tb3",
           "purpose": "mechanism",
-          "content": "A computed getter should calculate and return a result without mutating source state or making asynchronous requests. To calculate a total, initialize a local total, traverse the selected records with for...of, add each required value to it and return that total from the getter. Use records.filter(predicate) to select the records whose values contribute to the derived total.",
+          "content": "A computed getter should calculate and return a result without mutating source state or making asynchronous requests. To calculate a total, initialize a local total, traverse the selected records with for...of, add each required value to it and return that total from the getter. Use records.filter(predicate) to select the records whose values contribute to the derived total. Pinia getters are computed values for store state: a getter represents a value derived from the store's inputs, not the mutable source state itself. In the total example, the records and their amounts are source state; the calculated total is the derived value a getter represents.",
           "fact_ids": [
             "f3",
             "f4",
-            "f5"
+            "f5",
+            "f6"
           ]
         },
         {
@@ -3232,7 +3233,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace two calls to the use-prefixed function separately. Each call creates its own internal refs when the composable is structured that way, and each returns the actions operating on that call's state. A shared definition does not merge those refs into one shared instance. This lets the learner identify behavior reuse without assuming cross-component state sharing.",
+          "content": "Check the state returned by two calls separately rather than assuming that a use-prefixed function gives both consumers one shared state instance.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3303,7 +3304,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Check four output cases separately: interpolated text, an ordinary dynamic attribute, a null or undefined attribute value, and a boolean disabled attribute. The first uses mustaches; the second uses v-bind or its colon shorthand; the third removes the attribute; the fourth follows the stated truthy-or-empty-string presence rule. Do not transfer one case's rule to another merely because all values come from component data.",
+          "content": "Check interpolated text, an ordinary dynamic attribute, a null or undefined attribute value, and a boolean disabled attribute as distinct output cases.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3378,7 +3379,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace the documented boolean access for stored 0 and stored 1, then add the null case, which is not cast. For a date field, identify application-facing date objects separately from conversion of supported assigned values for storage. Finally distinguish the serialization format from database storage format. These checks prevent the word \u2018cast\u2019 from becoming an unsupported promise that every representation and null case behaves identically.",
+          "content": "Check boolean access for stored 0 and 1 separately from null, which is not cast.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3452,7 +3453,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "First evaluate status: records 1, 3, and 4 are 'open'; record 2 is excluded even though its amount is 90. Then evaluate amount greater than 30: records 1 and 3 survive, while record 4, with amount 20, is excluded. Sorting those survivors by amount descending gives the ordered rows (3, 'open', 70), then (1, 'open', 40), displayed as (id, status, amount). These are the models retrieved by get after the constraints. Filtering determined membership; ordering put record 3 before record 1. Choosing 'asc' instead would reverse these two rows; ascending is also the default.",
+          "content": "Check membership against every supplied constraint before applying the ordering, rather than retaining record 2 merely because its amount is 90.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3527,7 +3528,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Follow the dataset from its seeder run method into DatabaseSeeder's call list and the selected command. That shows which intended inserts belong to the seed operation. Separately mark migrate:fresh --seed as dropping tables before migration and seeding. The ordinary db:seed operation and the destructive rebuild should be chosen according to the supplied development task, not because either command includes the word seed.",
+          "content": "Check that the intended seeder is reached through DatabaseSeeder's call list or the selected command, not merely that its file exists.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3609,7 +3610,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Test the title requirement with a missing title, a nonstring title and a string beyond the supplied character limit. Required, string and max address those different invalid cases. A nullable optional field allows null; that permission is separate from whether a field is required. Trace each rejected JSON payload to its 422 message and errors mapping before controller action execution. This makes the validation boundary observable and keeps a validation-only request's authorize choice tied to the fact that authorization is handled elsewhere.",
+          "content": "Check the title rule with a missing title, a nonstring title and a string beyond the supplied character limit.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3686,7 +3687,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare a supplied body-and-status pair with the constructed response. The array provides JSON content, the explicit status supplies the outcome, and response()->json sets the JSON content type. Then check whether the contract also asks for headers carrying metadata outside the body. Those headers are a separate part of the response rather than an inference from an ordinary JSON property. Repeat the comparison for a different supplied outcome: changing the body alone does not select the required status. This is why the contract is reviewed at the body, status and header levels instead of saying a response is correct merely because its content is valid JSON.",
+          "content": "Compare the constructed response's body and status with the supplied contract as separate requirements.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3759,7 +3760,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Place the protected handler after the middleware's decision in a trace. The continuing branch calls $next($request); the rejection branch returns its own response. If the middleware is assigned to a group, repeat that boundary for every route inside it rather than treating only the first route as protected. The diagram should show exactly why a rejected request never reaches the later handler.",
+          "content": "Check whether middleware passes the request to the protected handler or returns an earlier response before attributing an outcome to handler work.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3832,7 +3833,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare make and create with the same supplied overrides. Make gives a model instance without persistence; create stores the generated model. Count with create adds the requested number of persisted records. The override set determines attributes needed for the case, while definition supplies defaults. Keep instance creation, record persistence and case-specific values visible as separate checks.",
+          "content": "Check whether the supplied fixture needs make or create, keeping an in-memory model distinct from a persisted record.",
           "fact_ids": [
             "f1",
             "f2",
@@ -3907,7 +3908,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "For a deployment change, identify which cached material is relevant before choosing a command. Route changes require rebuilding the route cache. Cached configuration changes the stated environment-loading behavior outside config files. optimize covers configuration, events, routes and views; optimize:clear also affects keys in the default cache driver. That last effect belongs in the operational decision rather than being hidden behind the assumption that every clearing command touches only one optimization file.",
+          "content": "Before choosing a cache command, check which cached material changed and remember that optimize:clear also affects keys in the default cache driver.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4028,7 +4029,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Put the two supplied writes inside one callback and mark its completion point. On normal completion the transaction commits; if a write throws, the database changes roll back and the exception goes outward again. In a second trace, move the first write outside the callback and observe why that placement no longer expresses the required shared transaction boundary. The placement is the central lesson, not merely the presence of DB::transaction somewhere nearby.",
+          "content": "Check whether both writes complete inside the transaction callback or a failure leaves it; do not treat one attempted write as proof of a committed pair.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4101,7 +4102,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare the users route segment with the action parameter character for character: {user} pairs with $user of type User. Then identify the lookup column: the documented example uses the primary key, while {post:slug} chooses slug. A missing match yields 404. These three checks separate name matching, lookup choice and missing-record behavior.",
+          "content": "Check the parameter names character for character: the {user} segment pairs with the User-typed $user argument.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4174,7 +4175,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Draw the requested relative path and then the forwarded path. Mark the matching proxy prefix, backend target and any rewrite. Compare the forwarded method and URL with route:list. This reveals whether the prefix is removed when it should be retained or retained when it should be removed. A configured target does not by itself prove that the transformed request matches Laravel's route.",
+          "content": "Compare the forwarded method and URL with route:list rather than treating successful frontend delivery as proof that the API route matches.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4311,7 +4312,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace registration and one later source change. Without immediate, the watch callback is lazy; with immediate it also runs at registration. For one reactive property, the getter keeps the source tied to that property rather than handing watch its current primitive value. Place the intended persistence in the callback and keep the source narrow. Finally identify component-bound stopping or the explicit returned stop function as the stated watcher lifetime controls.",
+          "content": "Check the watch registration and one later source change separately, keeping callback execution distinct from merely registering a watcher.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4385,7 +4386,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Mark the user action, handler invocation and ref update in order. A named DOM handler receives the native event and performs script-side .value updates as needed. A small inline template expression can instead make the documented count increment. The binding is the connection from the event to behavior; the tracked update is the connection from behavior to component state.",
+          "content": "Check that the supplied user action invokes the handler and updates the intended ref, rather than confusing the event with the resulting state.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4458,7 +4459,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace a parent's changed title through a dynamic prop binding into the child. Compare that with a child-local value initialized from the initial prop: the local copy does not track later parent changes. For an object prop, inspect nested writes separately because nested references remain exposed. The readonly input rule and the caution about nested parent-data mutation both matter to ownership.",
+          "content": "Check a later parent update against the child's prop and its local initial copy separately: the initial copy does not track later parent changes.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4531,7 +4532,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "For an initially false flag, v-if has not created its branch, whereas v-show keeps the element and hides it by display. Toggle the flag and compare the two mechanisms without treating them as identical because they can look similar on screen. Then inspect adjacency of the else alternatives. The stated initial and toggle cost differences support the mechanism distinction, not a universal rule that one directive is always preferable.",
+          "content": "For an initially false flag, check that v-if has not created its branch while v-show keeps its element hidden by display.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4605,7 +4606,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Imagine the Harbour row has temporary input before the records reorder. Label that input with Harbour's stable id, not just the row position. After the reorder, identity keys let Vue reuse nodes by item identity; default in-place patching can leave temporary state with the wrong record. This trace explains why primitive stable unique identifiers matter beyond merely satisfying a syntax requirement.",
+          "content": "After Harbour and Market reorder, check that Harbour's temporary input remains associated with its stable primitive id, not its former row position.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4679,7 +4680,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Use one supplied text value that contains markup-like characters. Under interpolation, it remains escaped text. Under v-html, raw HTML is inserted, creating the stated exposure for untrusted content. Using untrusted content as a component template crosses an even different boundary, permitting arbitrary JavaScript execution. Compare those roles directly rather than assuming that all ways of putting content on screen treat it as data.",
+          "content": "Check whether supplied content is escaped interpolation, raw v-html content, or a component template before treating it as safe text.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4753,7 +4754,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace a title failure into errors.title as a list of messages, keeping the overall message separate. For a nested supplied field, retain the stated dot-notation key. The JSON-expecting request receives 422, so the consumer can check the outcome and then read the structured feedback. If constructing a custom contract, preserve the specified field-to-message mapping and pair it with 422 through response()->json. This contrasts structured field errors with an undifferentiated error string without adding another response shape. The request rules trigger the normal failure; custom serialization is only for the explicitly supplied alternative contract.",
+          "content": "Check that errors.title is a list of field messages, distinct from the overall validation message.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4828,7 +4829,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Draw one post and two comments with matching post_id values, then another post with a different id. Reading the first post's comments follows the child foreign keys back to that post. Reading either comment's post resolves its matching parent. The hasMany and belongsTo methods describe opposite directions of this same foreign-key association, not unrelated relationships inferred from similar model names.",
+          "content": "Check each comment's post_id against the intended post rather than assuming all comments belong to the same parent.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4905,7 +4906,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Split each supplied query into trusted structure and submitted value. Where receives the search value separately, and whereRaw uses a placeholder with a separate binding when raw SQL is necessary. A requested column cannot be handled by that same value-binding mechanism, so check its trusted origin independently. This trace keeps the protection claim bounded: parameter binding helps protect against SQL injection, while raw expressions and arbitrary column choices still require care.",
+          "content": "Check that submitted values occupy bound-value positions, not trusted query structure.",
           "fact_ids": [
             "f1",
             "f2",
@@ -4979,7 +4980,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Follow the active scope's single reusable constraint into a caller that adds another where before get. The scope modifies the builder with active = 1; the caller remains able to combine that constraint with its own requirement. The Laravel 12 Scope attribute and compatible Builder signature establish the declared form, while the absence of retrieval inside the scope preserves the constraint-composition pattern.",
+          "content": "Check that the caller composes the active scope's constraint with its additional where before get, rather than treating the scope name as the query result.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5051,7 +5052,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace one allowed title from model to resource array to outer JSON response. Then check an internal field that is not on the public output list: explicit output selection should not expose it automatically. Finally inspect default data wrapping. Field selection and wrapping describe different levels of the response, and the consumer's contract must account for both rather than checking only the title's presence.",
+          "content": "Check the allowed title's path from model to resource array to outer JSON, keeping selected public fields distinct from the response wrapper.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5124,7 +5125,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Match each registered API action to its operation, then follow store's actual work. Accepted attributes go into Model::create; the specified public body and creation status go into response()->json. The omitted create and edit routes are HTML-form routes, not evidence that the API has no creation or update operations. Keeping action names and operations paired resolves that naming distinction.",
+          "content": "Check each registered API action against its intended operation; registering an action does not itself perform store's persistence work.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5199,7 +5200,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare an update omitting subtitle with one explicitly providing null. Sometimes limits validation to the present optional field, while nullable permits the explicit null. In validated data, array_key_exists distinguishes the present-null key from omission; isset does not make that same distinction. Fill only present validated attributes and save them. That trace preserves the supplied optional-field semantics without adding a default that the client did not send.",
+          "content": "Check an omitted subtitle separately from an explicitly null subtitle before deciding which validated update fields to apply.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5274,7 +5275,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Follow one captured request through a method-and-URL comparison, received-status or rejection classification and matching log context. If a diagnostic change adds safe context, repeat the same request and inspect the new evidence. Each step should refine the reached boundary. The approach does not claim that every screen error has a fixed cause; it establishes what the observed request and server evidence actually support.",
+          "content": "Check the captured method and URL, received status or rejection, and matching log context together before assigning the failure to a boundary.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5349,7 +5350,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Check the origin's host and port against the stateful list, the shared-domain requirement against the supplied deployment and statefulApi in the middleware configuration. Then inspect the Accept and Origin or Referer evidence on the browser request. These requirements together define the first-party SPA request boundary. A correct domain list alone should not be treated as completing every other configured requirement.",
+          "content": "Check the origin's host and port, shared-domain requirement and statefulApi middleware setting against the supplied SPA deployment.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5424,7 +5425,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace one request through pending, fulfilled-empty and fulfilled-populated outcomes, then another through failure. Loading begins before await and resets in finally; data and error reflect the outcome. In the successful list branch, zero items selects empty feedback instead of continued loading. This makes an empty result a meaningful successful outcome and prevents the same blank state from standing for both waiting and completion.",
+          "content": "Check pending, fulfilled-empty, fulfilled-populated and failed outcomes separately rather than inferring request state solely from list length.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5499,7 +5500,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Mark the direct child-parent boundary for the supplied event. The child emits its named event and payload; the parent listens and updates the state it owns. Keep that path separate from a DOM event's bubbling model. If an ancestor is not the direct parent listener, the event is not automatically propagated to it. The child communicates a requested change while respecting readonly parent-owned input.",
+          "content": "Check that the supplied event crosses the direct child-parent boundary and carries the expected payload rather than assuming it bubbles through component ancestors.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5573,7 +5574,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Change the title field in the supplied form, then follow v-model's synchronized JavaScript state into the submit handler's JSON payload. The form's prevented default navigation keeps the submission in the component handler, but it does not automatically choose the correct payload. Compare the serialized form values with unrelated component state so the request represents the user's current fields.",
+          "content": "Compare the serialized form fields with the current v-model state, excluding unrelated component state from that comparison.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5710,7 +5711,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "For id 12 and then id 18, write the value supplied to the watch callback's loading operation. The component instance is reused for the same matched route component, so the changed parameter must drive new loading. With immediate the same watcher handles initial id 12 as well. Keep the identifier getter narrow instead of assuming another lifecycle invocation will necessarily reload the detail.",
+          "content": "For ids 12 and 18, check the value supplied to the watch callback's loading operation rather than relying on a new component instance.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5783,7 +5784,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare the response shape before and after the supplied additive field change. Earlier public names and values should remain present, and the configured outer wrapper remains part of what the consumer accesses. assertJson with an expected fragment checks required earlier data while permitting additional properties. That is not a claim that every possible contract change is compatible. Separately record maintenance-mode availability during updates: Laravel disables the application and returns 503. Keeping these checks separate prevents an additive field test from being mistaken for a deployment-availability test, or maintenance behavior from being treated as a response-shape detail.",
+          "content": "Compare the response before and after the additive change, checking that earlier public fields and the configured wrapper remain present.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5858,7 +5859,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace the public sort option through Rule::in validation and its trusted mapping before orderBy. Separately trace a filter's submitted value into a bound where value. Validation rejects unsupported choices, and mapping establishes the permitted query structure. These are not redundant steps: bound values do not bind columns, and a public option need not simply be copied as an arbitrary column name.",
+          "content": "Check the public sort option through Rule::in and its trusted mapping, separately from the submitted filter value bound into where.",
           "fact_ids": [
             "f1",
             "f2",
@@ -5979,7 +5980,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Count the documented books-and-authors pattern rather than guessing from rendered output. Lazy per-book author access can add a query per book; with('author') retrieves the needed authors together in the documented two-query example. If a related select omits required identifiers or foreign keys, displayed columns alone are insufficient. Keep both query pattern and identifying columns in the review.",
+          "content": "Check query counts for the books-and-authors access pattern rather than inferring eager loading from the rendered output.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6054,7 +6055,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Write the pivot membership set before each operation. Attach adds an association and detach removes it without deleting the models. Sync makes the set match the supplied ids, including removal of omitted ids; syncWithoutDetaching retains those omitted memberships. A before-and-after identifier set makes this removal distinction clearer than saying every method merely \u2018updates relationships\u2019.",
+          "content": "Compare pivot membership before and after attach, detach or sync, keeping association changes distinct from deleting models.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6131,7 +6132,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Pair each supplied assertion with one contract requirement. Status checks the HTTP outcome, a JSON fragment checks required data presence, a JSON path checks one field and validation-error assertions check field feedback. The invalid case combines 422 with the field mapping. Read that test as a set of explicit public checks, not a generic claim that an API call passed.",
+          "content": "Pair each supplied assertion with its contract requirement rather than treating one passing status assertion as proof of the entire JSON contract.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6253,7 +6254,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace accepted credentials and rejected credentials separately through Auth::attempt. The submitted plaintext candidate is checked against the stored hash, and the boolean result selects the login response. Building the JSON body and status remains an explicit contract step after that check. This trace deliberately stops short of claiming to finish every session-security operation, keeping the authentication decision distinct from later session defense.",
+          "content": "Check accepted and rejected credentials separately through Auth::attempt before treating a request as an authenticated session.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6391,7 +6392,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Separate newly issued plaintext from stored token hash in the supplied token record. Deliver plainTextToken immediately and use it in the client's bearer header. For revocation, write the selected token id and confirm the deletion scope: the selected where deletion leaves other tokens, while deleting the whole tokens relationship revokes all. The scope of removal is a concrete decision, not just whether some token method ran.",
+          "content": "Before revocation, check the selected token id and deletion scope: selected-token deletion leaves other tokens, while deleting the whole tokens relationship revokes all.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6469,7 +6470,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace a public form interaction in test order. Mount with props, await input entry, await submission and then assert the emitted payload or visible text. These assertions describe what a consumer receives or sees. A private internal variable having the expected value does not replace that public trace, nor should an assertion skip the awaited user-interaction boundary.",
+          "content": "Check the public interaction test's awaited input and submission before asserting its emitted payload or visible text.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6545,7 +6546,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Follow one returned field name into its reactive errors entry and then its nearby rendered messages. Before the next request, clear stale error state; on a new 422, replace the mapping. This distinguishes current server feedback from a message left behind by an earlier submission. The 422 response still needs status inspection and parsing rather than relying on fetch to reject it.",
+          "content": "Check the returned field name against its reactive errors entry and nearby messages, with stale errors cleared before the next request.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6619,7 +6620,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Label each supplied value by its consumers. If both list and summary need the confirmed title, they need one shared source. If only the edit form needs an unconfirmed draft, it can stay component-owned. This ownership trace prevents independent copies of shared values from becoming competing sources while also avoiding a store full of values no other component uses.",
+          "content": "Check a value's consumers before assigning ownership: the shared confirmed title and an edit form's unconfirmed draft have different scopes.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6694,7 +6695,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare three allowed output cases from the supplied contract: identifier-only, included loaded collection and omitted unloaded collection. Explicit toArray output selects public related fields; whenLoaded determines omission when the collection was not loaded. With at the parent query boundary coordinates the included case. Do not treat omission and an included empty collection as automatically the same shape for the consumer.",
+          "content": "Compare identifier-only, included loaded collection and omitted unloaded collection output against the supplied relationship contract.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6771,7 +6772,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace each participating test through isolated setup, a request and stored-result assertions. Persist fixture records with explicit factory overrides so the supplied case is controlled. After the operation, assertDatabaseHas checks for a matching row, while assertDatabaseMissing checks that a matching row is absent. RefreshDatabase prevents earlier participating state from interfering; when the schema is current it uses a transaction instead of migration for each test. This is a bounded statement about the documented isolation pattern, not a promise about all unrelated tests or databases. Stored-result assertions still check the operation itself rather than relying on isolation to imply that the expected write occurred.",
+          "content": "Check each test's isolated fixture setup and stored-result assertions rather than allowing another test's records to supply the case.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6847,7 +6848,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Keep the server logout sequence and visible SPA change in separate columns. Auth::logout removes authenticated user information; invalidate flushes data and replaces the identifier; regenerateToken refreshes the CSRF token. AssertGuest checks the unauthenticated result. A navigation label can be updated too, but it is not evidence that those session operations occurred.",
+          "content": "Check the server logout, session invalidation and CSRF-token regeneration separately from the visible SPA label change.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6923,7 +6924,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace two consumers from the exported useStore call to the same property. Both should read through the store or through refs obtained with storeToRefs when destructuring state or getters. Direct destructuring breaks that reactive connection. Also confirm Pinia is installed before mount. This connects store definition, application installation and reactive consumption rather than treating any one as the whole setup.",
+          "content": "Check that both consumers read the store property reactively, using storeToRefs for destructured state or getters rather than direct destructuring.",
           "fact_ids": [
             "f1",
             "f2",
@@ -6998,7 +6999,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Check the supplied mutation request in two parts: session credential inclusion and the CSRF header. Credentials include carries cookies for the configured cross-origin session API, while the decoded XSRF-TOKEN value supplies X-XSRF-TOKEN. Fetch does not do that copy automatically. Then verify Accept and Origin or Referer evidence for the first-party boundary. None of these checks requires replacing the chosen session model with a bearer token.",
+          "content": "Check both session credential inclusion and the CSRF header on the mutation request; Fetch does not automatically copy XSRF-TOKEN into X-XSRF-TOKEN.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7073,7 +7074,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare anonymous JSON access with a stateful authenticated SPA request. Auth:sanctum enforces the boundary, and assertUnauthorized verifies the anonymous 401 case. In the accepted protected route, request->user retrieves the authenticated identity. Applying middleware to a group covers every route inside it. The trace establishes authentication, not a model-specific permission decision merely inferred from a signed-in user.",
+          "content": "Compare anonymous JSON access with stateful authenticated access to the protected route, keeping authentication distinct from model-specific permission.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7150,7 +7151,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Observe the same mocked request at two times. Before flushPromises, assert the loading indicator. After awaiting flushPromises, assert the configured fulfilled result or rejected-error outcome. Reset mocks between cases and set each response anew. This prevents a success result or call history from one test from silently providing the next case's setup and prevents the loading observation from being skipped.",
+          "content": "Check loading before flushPromises and the configured success or failure afterward, resetting mocks between cases.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7227,7 +7228,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Compare approved and disallowed origins using the required preflight method and headers. The approved credentialed response needs its specific origin and credentials permission; the disallowed origin should not receive access permission. Publishing and editing configuration are setup actions, while the response headers and preflight observations verify the resulting boundary. A wildcard value is not the approved credentialed result.",
+          "content": "Compare approved and disallowed origins with the required preflight method and headers, checking that credentialed permission uses the specific approved origin rather than a wildcard.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7302,7 +7303,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace the named ability for one permitted user and one denied user. The gate callback supplies the role or capability decision; authorize enforces it before work and returns 403 on denial. For a non-model ability, route can middleware is another stated enforcement boundary. A hidden frontend control may reflect a choice, but it is not the server decision or its enforcement.",
+          "content": "Check the named ability for permitted and denied users at its server enforcement boundary rather than inferring permission from a hidden frontend control.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7375,7 +7376,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Draw the session identifier before successful authentication and the identifier used afterward. Regeneration belongs after Auth::attempt accepts credentials, preserves authenticated session data and changes the identifier. Invalidation instead removes data. Verifying the new identifier, rather than just a successful screen transition, checks the stated fixation-defense behavior.",
+          "content": "Check that the session identifier changes after accepted authentication, rather than treating a successful screen transition as evidence of regeneration.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7450,7 +7451,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Follow one consumer call into the options-store action. The action takes the input, awaits any request needed for confirmation and assigns this.property from the confirmed result. Other consumers reading that store property observe the update. This shared transition belongs in the action rather than being duplicated in each consumer. Keep the awaited result distinct from the proposed request input.",
+          "content": "Check that the action assigns shared store state from the awaited confirmed result, not merely from proposed request input.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7527,7 +7528,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace the signed-out protected destination into a login redirect carrying to.fullPath. Excluding login from the redirect condition keeps the flow from redirecting back to itself. The guard's return determines cancel, redirect or continuation before navigation confirmation. Then mark server API protection separately: the client's navigation decision does not authorize backend requests.",
+          "content": "Check that a signed-out protected destination redirects to login with to.fullPath preserved and that login is excluded from redirecting to itself.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7604,7 +7605,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Use the same post for owner and non-owner traces. The documented strict id comparison grants the owner update and denies the non-owner; Gate::authorize enforces the result before work. Verify the model-policy mapping follows discovery conventions or is explicitly registered. This separates policy selection from permission evaluation and prevents \u2018authenticated\u2019 from being mistaken for \u2018owns this post\u2019.",
+          "content": "Check policy discovery or explicit registration separately from the owner/non-owner permission result and its Gate::authorize enforcement.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7681,7 +7682,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Follow the deployed request from SPA origin to cookie sending. Stateful domains classify the origin, session domain covers the subdomains, credentialed CORS approves access and the client includes credentials. For HTTPS, the secure-cookie setting restricts sending to HTTPS. These requirements complement rather than replace one another. A cookie's correct scope alone does not demonstrate that the actual production request carries it.",
+          "content": "Check the deployed request's stateful-domain classification, session-cookie scope, credentialed CORS and client credentials together; cookie scope alone does not prove the request carries the cookie.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7756,7 +7757,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Trace successful and failed saves separately. Success awaits confirmation before replacing reactive record or list state, or re-fetches and replaces with confirmed data. Failure records feedback rather than applying the success update. A mapped list replacement should target the matching saved record. This makes the screen represent the server-confirmed outcome instead of assuming the edited draft is already final.",
+          "content": "Check successful and failed saves separately: only confirmed success replaces reactive record or list state, while failure records feedback.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7896,7 +7897,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Arrange ownership before issuing requests. Fix the record's owner, then make the permitted owner, forbidden non-owner and anonymous cases distinct. ActingAs supplies the chosen authenticated identity; separate anonymous access verifies 401. AssertForbidden checks 403 for denial, and the owner case checks both specified success status and JSON. Explicit fixtures make those assertions exercise the intended different decisions.",
+          "content": "Check that owner, non-owner and anonymous fixtures exercise distinct success, 403 and 401 cases rather than reusing an authenticated setup for all three.",
           "fact_ids": [
             "f1",
             "f2",
@@ -7974,7 +7975,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Keep a compact evidence record for each smoke-check step: request, HTTP outcome and required public fields. Start at health, establish the disposable login session and exercise all CRUD operations on disposable records. Add direct nested-route or reload evidence for hosting. If a failure occurs, match server log context with that request before deciding which boundary was reached. This checks the deployed workflow rather than assembling unrelated passing observations.",
+          "content": "Check each smoke step's request, HTTP outcome and required public fields, including direct nested-route or reload evidence rather than relying on unrelated passing observations.",
           "fact_ids": [
             "f1",
             "f2",
@@ -8051,7 +8052,7 @@
         {
           "id": "tb5",
           "purpose": "walkthrough",
-          "content": "Split failure recovery by received status. A later 401 or 419 after expiration may need login recovery, with requested destination preserved and the signed-out initial auth-store state restored where that options-store setup applies. A 403 selects forbidden feedback instead. Neither case should be parsed as success data. The status distinction prevents a forbidden action from repeatedly sending the user through login as though authentication alone could resolve it.",
+          "content": "Check the received status before recovery: later 401 or 419 may require login recovery, while 403 selects forbidden feedback rather than repeated login.",
           "fact_ids": [
             "f1",
             "f2",
