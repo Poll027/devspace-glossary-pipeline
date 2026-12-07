@@ -1,6 +1,6 @@
 # STOPPED glossary_batch_laravel_vue_full_stack_developer
 
-command failed (1): /home/azureuser/env/bin/python /home/azureuser/roles/laravel_vue_full_stack_developer/glossary/00_GLOSSARY_PIPELINE_CORE/scripts/glm_generate.py '/home/azureuser/roles/laravel_vue_full_stack_developer/glossary/batches/glossary_batch_laravel_vue_full_stack_developer' 'c1'
+command failed (1): /home/azureuser/env/bin/python /home/azureuser/roles/laravel_vue_full_stack_developer/glossary/00_GLOSSARY_PIPELINE_CORE/scripts/glm_generate.py '/home/azureuser/roles/laravel_vue_full_stack_developer/glossary/batches/glossary_batch_laravel_vue_full_stack_developer' 'c2'
 ^^^^
   File "/usr/lib/python3.12/urllib/request.py", line 559, in error
     return self._call_chain(*args)
@@ -41,4 +41,4 @@ llm_azure.ThrottlingError: HTTP 429: {
 } (retry-after 30s)
 
 
-Spend so far $6.93. Fix the cause, then rerun the same command (finished stages are skipped).
+Spend so far $8.64. Fix the cause, then rerun the same command (finished stages are skipped).
