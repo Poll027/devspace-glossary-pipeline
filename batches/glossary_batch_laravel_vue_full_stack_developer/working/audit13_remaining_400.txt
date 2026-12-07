@@ -1,0 +1,50 @@
+83 laravel.controller_dependency_injection
+ASSESS identify_interface_binding_and_constructor_resolution,distinguish_concrete_resolution_from_interface_mapping,identify_binding_change_for_service_substitution VIS Show the controller constructor depending on InterfaceName, the service-provider binding mapping InterfaceName to ImplementationName, and the container supplying that implementation. Show that substituting a conforming implementation changes the mapping while leaving the constructor dependency unchanged.
+84 laravel.session_login
+tb1: A login endpoint receives validated credentials and must choose a public success or failure response.
+tb1: Auth::attempt checks the stored user and password and establishes authentication when the credentials are accepted.
+ASSESS distinguish_accepted_and_rejected_credentials,identify_plaintext_password_input_for_authentication,select_login_json_response_from_authentication_result VIS Make the supplied endpoint's flow visible: validated credentials enter Auth::attempt unchanged, its true or false result selects a branch, and that branch returns the contract's JSON body and status. Annotate the plaintext input versus stored hash distinction.
+85 sanctum.csrf_initialization
+tb1: The cookie-authenticated SPA login flow needs CSRF initialization before credentials are posted.
+tb1: Follow the request order and token handling instead of disabling protection when a later request fails.
+ASSESS explain_mutation_rejection_without_csrf_initialization,distinguish_missing_initialization_from_possible_session_expiration VIS Make the order and distinct roles visible: request /sanctum/csrf-cookie, receive XSRF-TOKEN, URL-decode and send X-XSRF-TOKEN when not handled automatically, then POST credentials to /login and receive the authenticated session cookie. Show later possible session expiration separately, with 401 or 419 potentially leading back to login rather than disabling CSRF protection.
+86 sanctum.personal_access_tokens
+tb1: A non-SPA client needs a bearer credential.
+tb1: Sanctum personal access tokens support issuance, authentication and revocation, while distinguishing the newly issued plaintext credential from its stored hash.
+ASSESS identify_tokens_remaining_after_selective_revocation,distinguish_selected_token_revocation_from_all_user_token_revocation VIS Annotate the supplied issuance and revocation code to distinguish the newly issued plaintext credential from the stored SHA-256 hash, show the client's bearer header, and make the selected-token versus all-user-token deletion scopes visible.
+87 vue.component_interaction_tests
+tb1: A component form should be checked through the interactions and output a consumer can observe.
+tb1: Mount it with supplied props, enter a value through its native control and submit through its public event handling.
+ASSESS choose_public_output_assertions_over_private_state_checks,place_output_assertions_after_awaited_user_interactions VIS Make the test sequence visible: mount with props, await native input entry, await form submission, then assert the emitted payload and rendered text. Distinguish these public assertions from private-state checks.
+88 vue.server_validation_feedback
+tb1: An API rejects a form with field validation errors, and the SPA should put those messages beside the relevant fields.
+tb1: A received 422 is an HTTP result to interpret, not a network rejection to wait for in catch.
+ASSESS map_server_field_errors_to_controls,handle_validation_status_and_parse_response,clear_and_replace_stale_validation_feedback VIS Make the title control's feedback states visible: the first response's messages, cleared feedback at the start of another request, and only the replacement messages after the next 422.
+89 vue.state_ownership
+tb1: Two views need the same confirmed values, while an edit form also has an unconfirmed draft.
+tb1: State ownership decides which values need a shared boundary and which should remain local.
+ASSESS locate_shared_owner_from_specified_consumers,distinguish_component_owned_drafts_from_shared_values VIS Show the list and summary connected to one confirmed-title source inside a shared boundary, with the unconfirmed draft inside the edit form's local boundary. Make the consumers and distinct ownership boundaries visible.
+90 laravel.database_test_isolation
+tb1: A database feature test should not inherit unintended state from an earlier participating test.
+tb1: RefreshDatabase supplies an isolation pattern, while fixtures and database assertions make the operation's stored effect explicit.
+ASSESS identify_database_state_leakage_between_tests,identify_participating_test_reset_boundary VIS Make the class-level RefreshDatabase trait and each test's separate factory setup, request, and database assertions visible, distinguishing isolation from verification of stored outcomes.
+91 laravel.session_logout
+tb1: Logging out of a cookie-session application is a server-session operation, not just removing the user's name from a SPA menu.
+tb1: Laravel's recommended sequence removes authentication, invalidates the session and refreshes the CSRF token.
+ASSESS verify_prior_session_no_longer_authenticates VIS Make the server logout sequence visible beside the client-side display change: authentication is removed, session data is flushed and its identifier replaced, the CSRF token is refreshed, and assertGuest() verifies the guest state; removing a navigation label proves none of those operations.
+92 pinia.store_state
+tb1: Several components need to read the same shared confirmed values.
+tb1: A Pinia store supplies a shared instance with reactive state, provided it is installed in the application and consumed without disconnecting state reads.
+ASSESS identify_store_definition_and_shared_state,identify_pinia_installation_before_mount,identify_reactivity_preserving_store_access VIS Make the connection visible between application installation, the exported store definition and two consumers of the same state property. Annotate direct store access and storeToRefs access alongside the values before and after a supplied state change.
+MED {'before': 'Watch how Pinia is registered and how the exported store function wraps a state definition. The creator calls registration “middleware”; Devspace describes it as installing the Pinia plugin.', 'after': 'The clip establishes installation and state definition. It does not establish shared-instance behaviour across consumers or demonstrate reactive property access and storeToRefs; the text teaches those required connections.'}
+93 sanctum.credentialed_fetch
+tb1: A cookie-authenticated API on another origin needs fetch requests that include the chosen session credentials.
+tb1: Mutations also need the CSRF header; fetch does not automatically copy that token cookie into the header for you.
+ASSESS check_session_credential_handling,check_json_accept_and_request_origin_evidence,check_decoded_csrf_cookie_header VIS Make the supplied mutation wrapper's credential setting and header construction visible, with separate annotations for session cookies, URL-decoding XSRF-TOKEN into X-XSRF-TOKEN, Accept: application/json, and browser-provided Origin or Referer evidence.
+94 sanctum.protected_api_routes
+tb1: The API needs a server authentication boundary for protected operations. auth:sanctum accepts the stated authenticated modes and prevents protected routes from being treated as public.
+ASSESS distinguish_anonymous_rejection_from_action_execution,identify_authenticated_spa_access_and_user_retrieval,determine_route_group_authentication_coverage VIS Make the auth:sanctum group boundary visible around logout and profile, with login and registration outside it; annotate anonymous rejection before action execution and authenticated profile access to $request->user().
+MED {'before': 'Watch where the auth:sanctum group begins and which routes it contains. The initial HTTP methods are revised within the clip; follow the final POST and GET choices.', 'after': 'The clip demonstrates group protection. The text additionally explains session-or-token acceptance, first-party SPA cookies, $request->user(), and assertUnauthorized() for anonymous JSON access—details this range does not cover.'}
+95 vue.mocked_api_state_tests
+tb1: A component's asynchronous states need tests with controlled request outcomes.
+tb1: Mock the imported request boundary so each case can specify completion or rejection and then observe the screen at the correct time.

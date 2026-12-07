@@ -1,0 +1,50 @@
+71 laravel.validated_input
+tb1: An update can omit an optional field or explicitly supply null, and those cases can mean different things.
+tb1: Validated input should preserve that distinction instead of filling omitted fields with invented defaults.
+ASSESS distinguish_absent_and_explicit_null_fields,distinguish_validated_data_from_unvalidated_values,determine_partial_update_attribute_changes VIS Make the distinction between omitted subtitle, explicit null, and a valid string visible alongside the validated data, array_key_exists and isset results, and the stored subtitle after fill and save. Show that unvalidated values do not enter the update attributes.
+72 laravel_vue.request_diagnosis
+tb1: A Vue screen reports that a request failed, but the visible screen alone does not locate the failure.
+tb1: Diagnose by comparing the captured request and response with route registration and matching backend log context.
+ASSESS compare_captured_request_with_registered_route,distinguish_http_response_from_fetch_rejection,locate_reached_backend_boundary_from_matching_evidence,verify_diagnostic_change_with_safe_log_context VIS Place the captured request method, URL and response or rejection beside the registered route and matching Laravel log context, showing the original mismatch and the evidence obtained after correction and repetition.
+73 sanctum.stateful_spa_configuration
+tb1: The chosen first-party SPA session model needs a server boundary that recognizes first-party browser requests.
+tb1: Sanctum's stateful configuration names those domains, while middleware configuration enables session authentication for the classified API requests.
+ASSESS classify_spa_origin_against_stateful_domains,identify_supported_spa_api_domain_relationship,identify_middleware_and_request_header_requirements VIS Make the request boundary visible by connecting the supplied SPA host and port, the API's shared-domain relationship, the stateful domain list, browser Accept and Origin or Referer evidence, and the statefulApi middleware setting.
+74 vue.async_screen_states
+tb1: A list screen can be waiting, failed, successfully empty or successfully populated.
+tb1: Separate result and error state let it represent those outcomes instead of using one blank screen to mean everything.
+ASSESS match_pending_failed_and_successful_outcomes_to_screen_content,distinguish_empty_and_populated_success_content VIS Make the same record screen's pending, failed, successfully empty and successfully populated states visible, with each state linked to its loading, result and error values.
+75 vue.component_emits
+tb1: A child form wants a parent-owned value to change.
+tb1: Component events let the child communicate that request while the parent remains responsible for its state.
+tb1: They are not a DOM-style bubbling mechanism.
+ASSESS trace_emitted_payload_to_parent_state_update,identify_direct_parent_event_listener,preserve_readonly_child_input_during_requested_change VIS Make the child event declaration, emission and payload, direct-parent listener, and parent-owned state assignment visible together, with annotations showing the direct child-parent boundary and the readonly input flowing toward the child.
+76 vue.form_input_binding
+tb1: A SPA form should use the user's current field state when constructing its JSON submission. v-model connects controls to JavaScript state, and the submit handler can then send those values without the form's default browser navigation.
+ASSESS predict_bound_field_state_after_input_changes,predict_prevented_form_submission_behavior,predict_json_payload_from_current_form_values VIS Make the title input's v-model binding, reactive field value, @submit.prevent handler, and JSON.stringify payload visible together, with annotations tracing an edit into the submitted title value.
+MED {'before': 'Watch how typing changes the bound field values in Vue Devtools. The clip uses a data option to declare state; use the supplied script setup scaffold for your implementation.', 'after': 'The clip demonstrates text-input synchronization. It does not cover initial-attribute precedence, prevented form submission, or JSON payload construction; the text explains all three.'}
+77 vue_router.host_history_fallback
+tb1: In-app navigation succeeds, but directly opening a nested SPA URL also needs host support.
+tb1: With createWebHistory, the host receives that direct URL before Vue Router can render its client route.
+ASSESS explain_host_entrypoint_requirement_for_direct_nested_urls,explain_fallback_configuration_and_verification,explain_unknown_route_behavior_under_host_fallback VIS Make the distinction between in-app navigation and a direct nested URL request visible: the direct request reaches nginx first, requires index.html when no static file matches, and only then allows Vue Router to render the route.
+78 vue_router.resource_parameters
+tb1: A detail route changes from one record identifier to another while matching the same component.
+tb1: Vue Router can reuse the component instance, so loading only at an initial lifecycle boundary does not cover every parameter change.
+ASSESS identify_selected_resource_after_parameter_change,trace_initial_and_subsequent_resource_loading VIS Make the route identifier and displayed record visible for initial id 12 and subsequent id 18, alongside an instance marker showing that the detail component is reused.
+79 api.paginated_collections
+ASSESS identify_page_records_and_metadata,identify_adjacent_page_destinations_and_boundaries VIS Show supplied first-page and last-page JSON responses side by side, separating records in data from pagination metadata and making null adjacent-page URLs visible.
+80 eloquent.eager_loading
+tb1: A collection needs related data for every parent model.
+tb1: Accessing each relationship lazily can add one query per parent, the N+1 pattern.
+tb1: Eager loading asks for the needed relationship at the collection query boundary.
+ASSESS identify_per_model_relationship_query_repetition,identify_collection_query_eager_load_boundary VIS Make the books-and-authors query paths visible side by side: one books query followed by an author query per book versus one books query followed by one authors query. Mark with('author') at the collection retrieval boundary and identify the related id and required foreign-key columns that must survive any related-column selection.
+MED {'before': "Watch for repeated employer queries and where with('employer') enters the collection query. Despite a later reference to a single query, the demonstrated result is two relevant queries: jobs and employers.", 'after': 'The clip establishes the repeated-query pattern and eager-load boundary. It does not cover the documented books-and-authors example or selected-column requirements; the text covers both, including identifiers and required foreign keys.'}
+81 eloquent.many_to_many_relationships
+tb1: A model can belong to several related models, each of which can also have several memberships.
+tb1: A many-to-many relationship stores those associations in a pivot table, so changing membership is distinct from deleting a related model.
+ASSESS determine_membership_after_attach_or_detach,distinguish_membership_removal_from_model_deletion VIS Make pivot membership changes visible: show the identifier set changing from {2, 4} to {2, 4, 7} after attach(7), then to {2, 7} after detach(4), with the related model records unchanged.
+MED {'before': "Watch how projects and users share memberships through a pivot table. Focus on the belongsToMany definition and how explicit table and key arguments accommodate names that differ from Eloquent's conventions.", 'after': 'The clip shows attachment, but not detachment or either sync operation. The text explains removal without deleting models, exact-set replacement, and adding while retaining omitted memberships.'}
+82 laravel.api_feature_tests
+tb1: A supplied API contract needs executable checks for status, JSON data and invalid-field feedback.
+tb1: Laravel feature tests exercise the JSON request boundary and assert those public outcomes independently.
+ASSESS identify_json_request_helper_for_operation,identify_status_and_json_data_contract_assertions,identify_invalid_payload_status_and_field_error_assertions VIS Show the completed endpoint test with each request and assertion mapped to its public contract requirement, separating valid response checks from invalid title checks.

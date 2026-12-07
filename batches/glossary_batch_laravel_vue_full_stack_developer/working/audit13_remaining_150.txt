@@ -1,0 +1,50 @@
+30 laravel.scheduler_operation
+ASSESS distinguish_task_declaration_from_external_trigger,verify_due_execution_against_listed_schedule VIS Make visible the existing task declaration, the separate every-minute cron trigger, the next due time reported by schedule:list, and evidence of one due execution. Distinguish the trigger's invocation frequency from the task's declared timing.
+31 laravel.schema_migrations
+tb1: A supplied relational change needs an explicit application step and a reversal.
+tb1: A migration's up and down methods express those operations.
+tb1: Think in terms of the resulting table and relationships rather than treating a migration as an arbitrary script.
+ASSESS verify_resulting_columns_and_reverse_operations,verify_posts_to_users_foreign_key_constraint,verify_migration_application_and_latest_batch_rollback VIS Make the users and posts tables, their columns and the posts.user_id-to-users.id constraint visible after application, alongside the schema after reversing the identified latest batch.
+MED {'before': 'Watch how column declarations become an applied schema. The clip describes running all migrations in the folder; more precisely, migrate applies outstanding migrations, not files that have already been applied.', 'after': 'The clip explains up/down and applies migrations, but does not teach foreign-key constraints or latest-batch rollback semantics. The text supplies the posts-to-users constraint and explains why rollback may reverse several files.'}
+32 php.application_exceptions
+tb1: A PHP service operation can fail before producing its ordinary result.
+tb1: Exceptions transfer control to a matching caller boundary.
+tb1: Understanding that transfer helps you avoid continuing the success path as though the failed operation had returned normally.
+ASSESS trace_propagation_to_matching_catch,trace_finally_execution_during_propagation VIS Make the supplied call chain visible with separate normal and failure traces, marking the throw site, skipped statements, matching catch, and finally execution as each boundary is exited.
+MED {'before': 'Watch for how a matching catch stops propagation and how finally runs along the way. The clip’s phrase “bubble up” means propagation through the call stack.', 'after': 'The clip explains matching catches, finally, and uncaught failures. The text also covers throw interrupting ordinary execution and the caller’s try/catch syntax, which this range does not demonstrate.'}
+33 php.interface_contracts
+tb1: A caller should work with either of two supplied collaborator implementations.
+tb1: A PHP interface names the public behavior both must provide, letting the caller depend on the shared contract rather than a particular class.
+ASSESS determine_implementation_contract_compliance,determine_substitutability_for_interface_typed_caller VIS Show the supplied interface, both implementing classes, and the unchanged caller together, highlighting matching public method signatures, implements declarations, and the caller’s interface dependency type.
+MED {'before': 'Watch how the caller’s concrete dependency becomes an interface type. The clip calls the interface a “blueprint” and describes grouping classes; Devspace treats it as a shared dependency contract.', 'after': 'The clip demonstrates declaring and using the contract, but does not fully explain public-method and compatible-signature requirements. The text covers those checks as well as substitution through the caller’s interface type.'}
+34 php.namespaces_and_imports
+tb1: A supplied PHP file refers to classes with short names, aliases and absolute names.
+tb1: Namespaces and use imports explain which class each reference means.
+tb1: Resolve names from the file's declarations before deciding that a class is missing.
+ASSESS identify_fully_qualified_class_from_aliased_import,identify_fully_qualified_class_from_unaliased_import,distinguish_absolute_class_names_from_imported_names VIS Show the two supplied files side by side with annotations connecting namespace declarations to declared names, aliased and unaliased imports to their local short names, and leading-backslash references directly to their absolute class names.
+35 vite.spa_dev_server
+tb1: You need to inspect an edit in a supplied standalone SPA during development.
+tb1: Vite provides a development server whose entrypoint is the project's root index.html and whose module updates support the edit-check loop.
+ASSESS identify_root_html_development_entrypoint,identify_hot_module_update_behavior,identify_development_command_and_running_url VIS Make the supplied element's styling change visible before and after saving the CSS edit, alongside the development server's printed URL.
+MED {'before': "Watch how the supplied project's development command starts Vite and how index.html is identified as the entrypoint. Focus on these development steps rather than the scaffold's framework.", 'after': "The clip identifies localhost:5173 but does not demonstrate checking an edit against the printed URL or hot module replacement. The text explains both, including using the running project's actual URL."}
+36 vue.lifecycle_cleanup
+tb1: A component registers a listener after its initial DOM exists.
+tb1: That side effect needs a lifetime tied to the component, including cleanup when the component goes away.
+tb1: Vue lifecycle hooks provide those boundaries.
+ASSESS identify_listener_outliving_component,trace_listener_setup_and_cleanup_boundaries VIS Show synchronous setup registering both hooks, initial rendering and DOM creation preceding mounted listener registration, and unmount cleanup removing the same listener. Contrast that paired lifetime with a listener left active after the component goes away.
+37 vue.reactive_state
+tb1: A Vue screen must keep a changing title or record connected to its template.
+tb1: Reactive state is that connection, but ref and reactive have different access and replacement rules.
+tb1: Choose the representation before tracing an update.
+ASSESS predict_ref_updates_in_script_and_template,distinguish_tracked_property_updates_from_disconnected_access,identify_invalid_reactive_inputs_and_broken_object_connections VIS Show annotated title.value and record.title reads and writes alongside a destructured primitive local and an object replacement, making the preserved and broken reactive connections visible. Distinguish script .value access from top-level template unwrapping.
+38 vue_router.route_navigation
+tb1: A SPA has supplied list and detail screens.
+tb1: Vue Router connects route paths to component rendering and allows navigation without reloading the whole page.
+tb1: The router must be installed before that rendering connection is used.
+ASSESS resolve_destination_to_rendered_component,trace_link_and_programmatic_destinations_to_components VIS Make the destination-to-rendering chain visible: a RouterLink or router.push supplies a destination, a configured route record selects its component, and RouterView renders it in the application registered with the router.
+MED {'before': 'Watch how a path-to-component record becomes part of the router, how the application registers that router, and where RouterView renders the matched page.', 'after': 'The clip establishes route configuration, registration, and rendering. It does not teach RouterLink navigation without a whole-page reload or router.push; the text covers both.'}
+39 web.fetch_response_failures
+tb1: A SPA request may fail to travel successfully, or it may reach the server and receive a non-success HTTP response.
+tb1: Fetch handles those differently.
+tb1: Separating them is essential before the screen treats a body as successful data.
+ASSESS distinguish_received_http_errors_from_rejected_network_requests,identify_rejection_boundaries_for_fetch_and_body_reading,classify_expected_422_json_as_received_http_response VIS Make the supplied wrapper's decision points visible: a Response arriving, the status or ok check, expected 422 body reading, and the separate catch path for rejected fetch or parsing operations.

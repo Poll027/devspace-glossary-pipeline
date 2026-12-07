@@ -1,0 +1,50 @@
+20 php.typed_functions
+tb1: A PHP helper should accept a particular kind of input and return a particular kind of result.
+tb1: A typed function makes that contract visible at the parameters and return declaration.
+tb1: Runtime values still matter: a type declaration is not simply documentation that can be ignored.
+ASSESS check_parameter_and_return_values_against_declared_types,distinguish_nullable_and_non_nullable_contracts,evaluate_scalar_calls_using_calling_file_typing_mode,trace_return_value_and_function_termination VIS Make the parameter declaration, return declaration, $result calculation, and return statement visible in annotated PHP code, alongside the calling file's strict-typing declaration and the resulting integer values.
+21 laravel.basic_scheduled_task
+tb1: A supplied maintenance task should run on a schedule.
+tb1: The declaration names the work and its due times; inspecting the schedule helps you check whether those due times match the requirement.
+ASSESS determine_when_scheduled_work_is_due,inspect_next_due_times VIS Make the supplied cleanup callable, its chained frequency method in routes/console.php, and the corresponding next due time in php artisan schedule:list visible together.
+22 laravel.production_logging
+tb1: Production needs useful failure evidence without exposing internal details to the user.
+tb1: Laravel logging channels decide where configured messages go, and a channel's level decides the minimum severity it records.
+ASSESS distinguish_internal_logging_configuration_from_public_debug_output,identify_public_debug_and_sensitive_logging_exposure VIS Make visible the distinction between internal channel selection and severity filtering, disabled public debug output, and sensitive information that must appear in neither logs nor user-facing error details.
+MED {'before': 'Watch how the stack forwards messages and each channel applies its threshold. The speaker uses “drivers” when describing the destinations being combined; focus on Laravel’s channels and their configured levels.', 'after': 'The clip explains severity filtering and stack aggregation. The text supplies config/logging.php, the default stack’s role, APP_DEBUG=false, and the rules against logging sensitive information or exposing internal logging events to users.'}
+23 php.application_classes
+tb1: A PHP collaborator has its own state and behavior.
+tb1: A class describes those properties and methods; creating an instance gives you an object on which to invoke the behavior.
+tb1: Keep the class description, constructor inputs and current instance distinct.
+ASSESS explain_class_definition_and_constructor_state,trace_constructor_arguments_to_current_instance_state,explain_instance_method_behavior_from_object_state VIS Show annotated TitleHelper code connecting each new expression's title argument to constructor assignment, the corresponding instance's title property, and the value returned by its getTitle() call.
+MED {'before': 'Watch how each instance receives its own state and responds to method calls. The first clip corrects spoken “dot” to PHP’s -> operator; the second calls properties “attributes,” which here means the same thing.', 'after': 'Both clips connect instance state to behavior. The first explains constructor timing and initialization but does not establish the __construct spelling; the text supplies it. The second explicitly teaches that spelling alongside initialization.'}
+24 php.foreach_iteration
+tb1: A supplied PHP array contains values that need to contribute to a summary.
+tb1: Foreach visits its elements, letting the loop body update an accumulator.
+tb1: Decide whether the body needs only each value or also its key.
+ASSESS predict_foreach_accumulated_result,distinguish_loop_variable_changes_from_source_changes VIS Make the foreach code visible alongside the current $value and the accumulator trace: $total starts at 0, becomes 2, then becomes 5. Keep the unchanged source array visible to distinguish loop-variable assignment from source editing.
+MED {'before': 'Watch how the value-only form becomes the key–value form. In the second example, $person holds a name key and $email holds its associated value.', 'after': "The clip demonstrates both traversal forms. It does not teach accumulator initialization and updates or the ordinary value form's non-reference behavior; the text covers both."}
+25 vitest.vue_test_execution
+tb1: A supplied Vue test project is ready to run, but component tests require an environment appropriate to DOM work.
+tb1: Learn to read the runner's result and its configuration together.
+ASSESS identify_test_execution_commands,identify_component_test_environment,interpret_test_results_and_failure_locations VIS Show the supplied test.environment setting changing from node to jsdom alongside the corresponding failing and passing runner output, with the failing file and assertion location identifiable.
+26 vue.single_file_components
+tb1: A SPA screen component needs JavaScript bindings, markup and possibly styling.
+tb1: A Vue single-file component keeps these roles in one .vue file without making the three sections interchangeable.
+ASSESS identify_single_file_component_block_roles,explain_script_setup_binding_availability_in_template VIS Show an annotated PhotoCard.vue with separate script setup, template and optional style regions. Highlight the top-level title declaration and annotate its availability to the template without introducing new template syntax.
+MED {'before': 'Watch how the clip assigns a distinct role to each block. Its general script explanation establishes the structure; Devspace uses <script setup> for the component bindings taught here.', 'after': 'The clip explains the block roles, but does not establish that CSS is optional or explain top-level <script setup> binding visibility. The text supplies both details.'}
+27 web.fetch_json_wrapper
+tb1: Several SPA operations need to send JSON through one request interface.
+tb1: A shared fetch wrapper centralizes that request construction and returns asynchronous work that its callers can await.
+tb1: Match the method and body to the supplied endpoint operation.
+ASSESS check_request_method_and_get_body_omission,check_json_content_type_and_serialized_body VIS Show the shared wrapper with read and create calls side by side, making the method, JSON header, body omission or serialization, and returned parsed response visible.
+28 laravel.password_hashing
+tb1: A supplied user record needs password storage and later password verification.
+tb1: Laravel's hashing services separate the input password from the stored hash.
+tb1: Verification compares a candidate password with that hash; it does not need to recover the original password.
+ASSESS distinguish_one_way_password_hashing_from_plaintext_and_encoding,distinguish_stored_hash_from_plaintext_verification_candidate VIS Show annotated supplied code separating the input $password, the $storedHash produced by Hash::make, and the candidate $plainText passed with $storedHash to Hash::check. Mark the hash as the value to store and verification as a boolean result, not password recovery.
+29 laravel.request_lifecycle
+tb1: A browser request failed somewhere between reaching Laravel and receiving the final response.
+tb1: The HTTP lifecycle is a sequence of boundaries for locating that failure, not just a jump straight from URL to controller.
+ASSESS locate_entrypoint_and_response_boundaries_in_a_trace,distinguish_routing_middleware_and_controller_effects,distinguish_handler_response_from_request_check_rejection VIS Make accepted and rejected paths visible for the same supplied route: entrypoint and application creation, routing with assigned middleware, handler execution only after checks pass, and response return to the browser. Mark the last evidenced stage and failing boundary on the supplied trace.
+MED {'before': 'Watch for the middleware gate before handler execution and the response’s return journey. The clip begins after application setup is complete.', 'after': 'The clip follows routing through response delivery, but does not explain entrypoint creation or failed-trace diagnosis. The text supplies those distinct diagnostic boundaries.'}

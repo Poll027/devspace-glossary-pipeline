@@ -1,0 +1,50 @@
+0 api.crud_endpoint_contracts
+tb1: Suppose a supplied photo-management brief asks for a gallery, a way to add a photo, and a way to change or remove one chosen photo.
+tb1: Calling every operation ‘photos’ is not enough: the client and API need to agree which operation a request means.
+tb1: A CRUD endpoint contract records that agreement for a resource, an identified application entity.
+ASSESS match_crud_operations_to_methods_and_urls,match_endpoint_outcomes_to_specified_statuses VIS Make the five operations visible as separate contract rows, showing how the HTTP method and collection or identified-resource URL jointly distinguish each operation, alongside its expected outcome and specified statuses.
+1 composer.locked_dependencies
+tb1: You have received an existing Laravel project and need the dependencies its maintainers already resolved.
+tb1: This is a restoration task, not a request to choose newer versions.
+tb1: Composer separates the declaration of acceptable dependencies from the record of the exact versions chosen.
+ASSESS distinguish_dependency_constraints_from_locked_versions,distinguish_locked_installation_from_dependency_resolution VIS Make visible the distinction between composer.json constraints and composer.lock exact versions, alongside the command outcomes: install restores locked dependencies into vendor; update resolves versions within the constraints and updates the lockfile.
+MED {'before': 'Watch for which file each command processes: update resolves package versions, while install uses the lockfile to download dependencies into vendor.', 'after': 'The clip distinguishes the commands but does not fully explain constraints versus exact versions. The text supplies that distinction: composer.json declares constraints; composer.lock records resolved exact versions.'}
+2 javascript.application_data
+tb1: A SPA screen needs a record containing a title, a nested owner record and an optional subtitle.
+tb1: A JavaScript object is the keyed container for that data.
+tb1: Understanding what a property contains, and what happens when a property is absent, is more useful here than memorizing a list of value names.
+ASSESS predict_named_dynamic_and_nested_property_access,distinguish_explicit_null_from_absent_property_reads,predict_property_creation_through_assignment,distinguish_binding_reassignment_from_object_property_updates VIS Show annotated record declarations, property reads, and corrected assignments alongside their resulting values. Make the absent subtitle's change from undefined to an assigned string visible, contrast it with explicit null, and distinguish a property update from replacement of the const binding.
+3 npm.locked_project_dependencies
+tb1: A supplied SPA project includes a manifest and lockfile.
+tb1: Your first task is to restore that project, while a later task might add a development tool. npm ci and npm install -D serve those different intentions.
+ASSESS recognize_locked_project_restoration,distinguish_dependency_addition_from_restoration,sequence_dependency_change_and_clean_verification VIS Make the two intentions visible side by side: npm install -D package-name changes the manifest and lockfile, while npm ci replaces node_modules using the existing lockfile without rewriting the dependency files. Show that manifest–lockfile disagreement prevents restoration.
+4 php.application_values_and_types
+tb1: A Laravel-side record might have a whole-number quantity, a decimal price, a text title, a yes/no flag and a missing optional value.
+tb1: PHP variables hold these values, and their types are determined at runtime.
+tb1: Start by separating the variable's name from the value currently assigned to it.
+ASSESS determine_current_values_and_types_after_assignment,interpret_value_and_type_inspections_including_null VIS Place each item assignment beside its var_dump result, making the value and runtime type visible. Contrast quantity assigned 3 with quantity later assigned '3', and subtitle assigned null with the quoted string 'null'.
+5 sanctum.authentication_model_choice
+tb1: Before configuring authentication, identify the client.
+tb1: A first-party browser SPA and a third-party client need not use the same Sanctum mechanism.
+tb1: The choice here is between cookie-based Laravel sessions and bearer API tokens, not two names for one credential.
+ASSESS select_cookie_sessions_for_first_party_shared_domain_spa,select_bearer_api_tokens_for_mobile_or_third_party_clients VIS Show the supplied client requirements side by side with their authentication choices: the first-party SPA and API sharing example.test use cookie-based Laravel sessions; the third-party integration client uses a bearer API token in the Authorization header.
+6 web.html_markup_authoring
+tb1: A supplied component sketch includes a title, a paragraph and an image.
+tb1: HTML markup expresses those elements and the information attached to them.
+tb1: Begin with the structure before adding framework behavior: opening tags, content, closing tags and attributes have different jobs.
+ASSESS verify_ordinary_and_void_elements_against_specification,verify_attribute_syntax_and_placement_against_specification,verify_nested_elements_close_in_reverse_order VIS Make the supplied markup's opening and closing pairs, inside-out closing order, opening-tag attributes and unpaired <img> visible through source annotations.
+MED {'before': 'Watch for the difference between paired tags and a line break with no wrapped content. The clip calls void elements “self-closing”; Devspace uses “void elements.”', 'after': 'The clip reinforces ordinary tag pairs and void elements using <br>. It does not teach attribute syntax or reverse-order nesting; the text covers both and applies the void-element rule to <img>.'}
+7 javascript.application_conditionals
+tb1: A SPA has to choose one message from several supplied status cases.
+tb1: A conditional is an ordered decision: evaluate a predicate and run the corresponding branch, rather than running every message whose code appears nearby.
+ASSESS trace_selected_branch_in_ordered_chain,evaluate_strict_comparisons_and_boolean_predicates VIS Show the supplied status, ready and selected values beside an annotated conditional chain, with predicate results and the single selected branch visible for each input case.
+MED {'before': 'Follow how changing x selects a different branch. The clip contrasts == with ===; use Devspace’s strict comparison, ===, when implementing the supplied status decision.', 'after': 'The clip demonstrates ordered branches and strict comparison, but does not cover combining boolean predicates with &&, || and !. The text teaches those operators for the status decision.'}
+8 javascript.application_functions
+tb1: A screen needs a reusable helper that works with state belonging to one enclosing operation.
+tb1: Functions provide parameters, local work and a returned result; nested functions can also use the enclosing function's variables.
+tb1: This explains how a callback can retain access to local state without a global variable.
+ASSESS trace_captured_value_read_by_callback VIS Make the enclosing title parameter, nested helper, helper-local result, and return boundaries visible in annotated code, with separate factory invocations showing which title each returned helper reads.
+9 laravel.artisan_development
+tb1: You need a controller artifact in a supplied Laravel project.
+tb1: Artisan is the project's command-line interface, so the first skill is choosing and checking the intended command rather than guessing a command from the artifact's name.
+ASSESS choose_command_for_project_command_discovery,choose_command_for_argument_and_option_inspection,choose_command_for_controller_artifact_generation VIS Make the discovery, help inspection, and generation steps visible in the terminal alongside the resulting PhotoController artifact, distinguishing command availability, invocation guidance, and artifact creation.

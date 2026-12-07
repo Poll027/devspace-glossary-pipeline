@@ -1,0 +1,50 @@
+40 composer.psr4_autoloading
+tb1: A supplied PHP class has a namespace and a location under src.
+tb1: Composer's PSR-4 mapping connects the namespace prefix to that directory so the generated autoloader can find the class.
+ASSESS determine_expected_class_file_path VIS Show the composer.json mapping alongside Foo\Bar\Baz and src/Bar/Baz.php, marking the mapped prefix separately from the remaining Bar\Baz segments. Include the regeneration command and the entry script's vendor/autoload.php inclusion.
+MED {'before': 'Watch how namespace mappings, the generated autoloader and class loading fit together. The clip writes two backslashes in JSON to represent the single trailing backslash required in a namespace prefix.', 'after': 'The clip demonstrates configuration and regeneration, but not the Foo\\Bar\\Baz path calculation. The text explains why mapping Foo\\ to src/ produces src/Bar/Baz.php, without repeating Foo in the path.'}
+41 eloquent.application_crud
+tb1: A Laravel operation receives attributes for a stored record.
+tb1: Eloquent supplies create, retrieval, update and deletion operations, but mass assignment also needs an explicit choice about which submitted attributes may be applied.
+ASSESS determine_mass_assignable_submitted_fields,distinguish_applied_attributes_from_persisted_changes VIS Make the submitted title and protected ownership value visible beside the allowlist, then show the instance after fill and the stored record after save: title changes, ownership does not, and persistence follows save.
+MED {'before': 'Watch how $fillable limits mass-assigned attributes before creation and retrieval. The clip loosely describes this as protection during saves; Devspace applies the allowlist specifically to create and fill, not every assignment.', 'after': 'The clip demonstrates the allowlist, create and find. It does not demonstrate fill, saving an existing instance or delete; the text teaches those operations and separates applying attributes from persisting changes.'}
+42 laravel.api_routes
+tb1: An endpoint contract needs an actual Laravel route for its method and path.
+tb1: The route declaration connects that request shape to a handler, and route:list gives an observable way to check the registration.
+ASSESS resolve_method_and_declared_path_to_controller_action,resolve_public_api_uri_from_declared_path,verify_method_uri_and_action_against_endpoint_contract VIS Show the supplied method-and-path contract beside the route declarations and route:list output, making the /user to /api/user prefix transformation and corresponding controller actions visible.
+MED {'before': "Watch how the GET declaration connects the categories path to the controller's index action. Notice the corrected controller import and the /api prefix used in the request URL.", 'after': 'The clip demonstrates GET dispatch and the default prefix. The text also teaches POST, PUT, PATCH and DELETE declarations, and route:list verification of the configured method, URI and action.'}
+43 laravel.basic_queued_job
+tb1: A supplied operation should queue work outside the request rather than run it immediately.
+tb1: A job's structure defines the input and work, while the selected queue connection determines whether dispatch leaves asynchronous work pending.
+ASSESS identify_dispatched_input_and_constructor_boundary,distinguish_asynchronous_pending_work_from_sync_execution VIS Show $input entering the job constructor and dispatch branching by connection: sync executes handle immediately, while the supplied asynchronous connection leaves work pending for later execution outside the request.
+44 vite.public_environment
+tb1: A standalone SPA needs a public API address selected for its build.
+tb1: Vite exposes appropriately prefixed environment values to client code, so those values must be safe for the client to contain.
+ASSESS identify_client_exposed_values_that_must_not_be_secret VIS Show an annotated VITE_API_URL environment declaration beside its import.meta.env.VITE_API_URL client access, marking the value as a string embedded in delivered client code and therefore unsuitable for secrets.
+45 vue.computed_derivations
+tb1: A screen needs a total derived from its selected records.
+tb1: Computed state expresses a result calculated from reactive inputs, with caching until tracked dependencies change.
+tb1: The getter's job is calculation, not changing the source or performing a request.
+ASSESS distinguish_derived_results_from_mutable_source_state,trace_filtered_total_after_source_dependency_changes VIS Show annotated computed code alongside the supplied records: selected records contribute 4 and 6 to the initial total of 10; changing record 2's amount to 9 invalidates the cached result and produces 13 on the next read. Distinguish source fields from the local accumulator and derived ref.
+46 vue.stateful_composables
+tb1: Two components need the same pattern of stateful behavior, but not necessarily the same state instance.
+tb1: A composable packages reusable Composition API behavior in a function.
+tb1: Its call boundary matters for ownership.
+ASSESS distinguish_reused_behavior_from_shared_state,trace_state_isolation_across_composable_calls VIS Show one composable definition leading to two separate edit-panel calls, with each call owning its own ref and an action that operates only on that ref.
+47 vue.template_bindings
+tb1: A Vue template needs a changing caption and a changing attribute.
+tb1: Text interpolation and attribute binding connect those different output positions to component values.
+tb1: Use the syntax for the output position you actually need.
+ASSESS predict_interpolated_text_after_state_changes,predict_dynamic_attribute_values_from_bindings,predict_attribute_removal_for_null_or_undefined,predict_boolean_attribute_presence VIS Show the template bindings beside the rendered heading text and inspected id and disabled attributes for supplied state cases, making attribute absence visibly distinct from an empty attribute value.
+MED {'before': 'Watch the first clip connect component data to text through mustaches, Vue’s text-interpolation syntax. In the second, follow v-bind into a rendered id and distinguish disabled attribute presence from its value.', 'after': 'The first clip covers text, not attribute rules; the second covers attributes, not text interpolation. Neither covers null/undefined removal or the complete boolean rule. The text teaches all four facts, including those gaps and colon shorthand.'}
+48 eloquent.attribute_casts
+tb1: A stored model value may need a different application-facing representation.
+tb1: Eloquent attribute casts declare that conversion per attribute.
+tb1: Read the application-facing value and database representation as separate concerns.
+ASSESS predict_boolean_attribute_representation,predict_null_attribute_representation,distinguish_date_access_and_storage_conversion,distinguish_date_serialization_from_storage_format VIS Separate stored values from application-facing values: show is_admin values 0, 1, and null alongside false, true, and null. For the supplied date attribute, distinguish application-facing date objects, conversion of supported assigned values for storage, and serialization format as a separate concern.
+49 eloquent.filtered_queries
+tb1: A Laravel operation needs only matching records in a specified order.
+tb1: Build those constraints on the query before retrieving the collection instead of loading every model and then deciding what was wanted.
+ASSESS predict_records_matching_chained_predicates,predict_explicit_and_default_sort_order,predict_models_and_order_retrieved_by_constrained_query VIS Show the supplied id, status, and amount rows, indicate which records satisfy both predicates, and display the retrieved rows in descending amount order: record 3 followed by record 1.
+MED {'before': 'Watch how the article query adds filtering and descending ordering before get(). The clip also introduces a result limit; focus on the filtering, ordering, and retrieval steps used in our listing.', 'after': 'The clip explains both where forms and retrieval with get(), but not how ordinary where predicates combine or ascending order and its default. The text covers those rules.'}
+50 laravel.database_seeders

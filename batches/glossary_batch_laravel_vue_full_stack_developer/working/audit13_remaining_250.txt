@@ -1,0 +1,50 @@
+tb1: A development database needs a supplied baseline dataset.
+tb1: A seeder describes those insert operations and can be included from DatabaseSeeder.
+tb1: Choose the target database and command before rebuilding data.
+ASSESS verify_seeded_records_match_supplied_baseline,distinguish_ordinary_seeding_from_destructive_database_rebuild VIS Make the seeded development table visible alongside the supplied reference dataset so the expected record count and field values can be checked.
+51 laravel.form_request_validation
+tb1: An API create request needs its fields checked before controller work begins.
+tb1: A form request holds the field rules and is injected into the action to perform that validation.
+tb1: Work backward from the supplied field requirements rather than accepting every input shape.
+ASSESS determine_validation_setup_readiness,determine_payload_acceptance_from_field_rules,identify_rejected_fields_and_json_validation_outcome VIS Make the rules() field mappings, the controller's form-request parameter, and the conditional authorize() choice visible together, with annotations connecting supplied title values to acceptance or field errors.
+MED {'before': 'Watch how the command creates the request class and how rules() maps fields to rules. The authorize() change needs a caveat: use true for validation-only requests only when authorization is handled elsewhere.', 'after': 'The clip establishes request generation and rule mappings. The text supplies controller type-hinting, complete required/string/max/nullable semantics, the 422 message and errors structure, and the condition for allowing a validation-only request through authorize().'}
+52 laravel.json_response_contracts
+tb1: A Laravel handler must return both the specified JSON data and the specified HTTP outcome.
+tb1: A response contract includes those two parts and may also require headers for metadata outside the body.
+ASSESS check_json_body_for_specified_outcome,check_explicit_status_for_specified_outcome,distinguish_json_content_type_and_required_metadata_headers VIS Annotate a supplied return response()->json($data, $status) statement to distinguish the body argument, explicit outcome status and automatically set JSON content type. Identify any separately required metadata headers as outside the JSON body.
+53 laravel.middleware_boundaries
+tb1: A protected route has a request check that should stop unsuitable requests before the handler.
+tb1: Middleware can either return its own response or let the request continue.
+tb1: This is an execution boundary, not merely a label on the route.
+ASSESS predict_handler_reachability_from_middleware_decision,predict_protected_requests_from_route_and_group_assignment VIS Make the middleware decision visible as two branches: returning its own response ends the rejected request at the boundary, while calling $next($request) continues toward the protected handler. Show that every route inside the middleware group passes through the same check.
+MED {'before': "Watch the first clip for the stop-or-continue boundary and the second for class-based route attachment. Treat the second clip's diagnostic output only as execution verification, not as a production request check.", 'after': 'The first clip explains rejection but omits handle/$next and attachment syntax; the second shows attachment, not a complete rejection rule. Neither teaches route grouping. The text supplies those details and teaches every required fact independently.'}
+54 laravel.queue_worker_operation
+ASSESS identify_queue_connection_and_single_job_consumption,identify_worker_restart_behavior_and_requirements VIS Make visible the distinction between one-job consumption followed by exit and long-lived operation: code change, cache-backed restart signal, current-job completion, worker exit, and process-manager replacement using the changed code.
+55 laravel.related_write_transactions
+tb1: A supplied operation makes two related database writes that must succeed together.
+tb1: A transaction puts both inside one success-or-failure boundary, preventing the first from being committed independently when the second fails.
+ASSESS predict_persisted_state_after_second_write_failure,trace_exception_propagation_after_rollback,contrast_successful_commit_with_failed_transaction VIS Make the shared callback boundary visible around both writes. Show successful completion leading to commit and a second-write exception leading to rollback and outward exception propagation. Contrast this with a first write outside the boundary remaining persisted.
+MED {'before': 'Watch how the same failing balance update affects persisted records before and after both writes share a callback. Distinguish a monetary transaction record from the database transaction protecting the writes.', 'after': 'The clip demonstrates rollback when the second write fails. The text also teaches what this range does not establish: the exception is rethrown, and successful callback completion commits automatically.'}
+56 laravel.route_model_binding
+tb1: A route identifies one model and the action needs that model instance.
+tb1: Implicit binding links the route segment name to a matching type-hinted action parameter, with a defined missing-model outcome.
+ASSESS predict_successful_primary_key_binding,predict_missing_model_response,identify_custom_binding_column VIS Show /users/{user} beside User $user with matching names highlighted, annotate the default primary-key lookup and missing-match 404, and contrast {post:slug} as an explicit column choice.
+MED {'before': 'Watch how {listing} pairs with Listing $listing, replacing the manual lookup and missing-record check. The clip uses listings; the text uses users to teach the same implicit-binding rule.', 'after': 'The clip demonstrates matching names and automatic 404 behavior. It does not cover the documented /users/{user} example or {post:slug}; the text explains primary-key lookup and selecting a custom column.'}
+57 vite.api_development_connectivity
+tb1: A relative request in a standalone SPA initially targets the frontend origin.
+tb1: A development proxy can forward matching paths to Laravel, but its prefix and rewrite behavior must preserve the backend URL you intend.
+ASSESS identify_frontend_origin_and_proxy_target_mismatch,identify_forwarded_method_and_endpoint_mismatch VIS Make the request mapping visible: frontend origin plus /api/photos, matching proxy prefix, backend target, any prefix rewrite, and the resulting method and endpoint compared with Laravel's route:list entry.
+58 vite.spa_production_build
+tb1: The SPA needs deployable output, not the development server's edit loop.
+tb1: Vite's build starts from index.html and produces a production bundle that can be checked locally before deployment.
+ASSESS distinguish_deployable_build_output_from_dev_server_output,distinguish_local_build_preview_from_production_hosting VIS Make the sequence visible: index.html enters the production build, deployable files appear in dist, and local preview serves those files for verification. Keep the development-server edit loop and production hosting distinct from this sequence.
+MED {'before': 'Watch how the package.json scripts connect each command to Vite, then follow the generated dist directory through to the locally served application.', 'after': 'The clip demonstrates dist output and local preview. The text also explains the index.html entrypoint and clarifies that vite preview is not a production hosting server.'}
+59 vue.bounded_watchers
+tb1: A particular reactive value should trigger a supplied persistence side effect.
+tb1: Watch lets you name that source and put the side effect in a callback, without mixing persistence into a computed calculation.
+ASSESS identify_watched_source,determine_callback_execution_timing,identify_bounded_persistence_trigger,identify_watcher_stopping_conditions VIS Make the getter source, persistence callback, immediate option, and returned stop function visible, with annotations distinguishing registration, a later property change, and stopping.
+60 vue.component_event_handlers
+tb1: A component button should change reactive state when a user acts.
+tb1: An event binding connects the DOM event to the handler; a tracked state update then changes the component value.
+ASSESS trace_dom_event_to_named_handler_and_ref_update,trace_dom_event_to_inline_state_update VIS Make the sequence visible in annotated component code: the button's click binding, the named handler's native event parameter, the count.value increment, and the template interpolation displaying count.
+MED {'before': 'Watch how v-on connects a button event to an inline update. The clip uses data properties; retain the supplied ref-based setup for your own handler.', 'after': 'The clip demonstrates event bindings and inline updates, but not named handlers receiving native events or script-side ref updates through .value. The text covers both.'}

@@ -1,0 +1,50 @@
+ASSESS choose_request_boundary_mocks_for_success_and_failure,sequence_loading_and_completed_outcome_assertions,isolate_mock_responses_between_tests VIS Make the supplied component's loading state and its controlled successful and failed outcomes visible alongside the assertions that observe each state.
+96 laravel.credentialed_cors
+tb1: The browser must be allowed to read credentialed API responses from the approved SPA origin.
+tb1: Laravel CORS configuration defines that permission; a wildcard origin is not the credentialed-response setting required here.
+ASSESS identify_allowed_and_disallowed_credentialed_origins,distinguish_cors_permission_from_endpoint_success VIS Make the configured allowlist and credential setting visible alongside approved-versus-disallowed origin results, including preflight method and header permissions and the actual response's Access-Control-Allow-Origin and Access-Control-Allow-Credentials values.
+97 laravel.permission_gates
+tb1: A privileged action needs a permission decision on the server.
+tb1: A named gate holds that decision and can be enforced before the action, rather than relying on whether a frontend control is hidden.
+ASSESS predict_ability_decision_for_supplied_identity,predict_action_access_and_denial_status,predict_access_at_non_model_route_boundary VIS Make the path from authenticated user through the named gate callback to allow or deny visible, showing Gate::authorize before privileged work, 403 on denial, and can middleware as an alternative boundary for a non-model ability.
+MED {'before': 'Watch how named abilities connect permission decisions to enforcement. The second clip calls abilities permissions; both clips discuss controller authorization helpers, while Devspace teaches Gate::authorize explicitly.', 'after': 'Neither clip explains automatic user delivery or Gate::authorize; the text supplies both and its 403 outcome. It also covers frontend-enforcement guidance absent from the first clip and route can middleware absent from the second.'}
+98 laravel.session_fixation_defense
+tb1: A successful login should not keep using its pre-login session identifier.
+tb1: Session regeneration after accepted credentials is Laravel's session-fixation defense, while preserving the authenticated session data.
+ASSESS determine_whether_login_continues_using_pre_login_identifier,distinguish_identifier_regeneration_from_session_data_invalidation VIS Make the successful Auth::attempt branch and regeneration placement visible, annotated with the pre-login identifier, the changed identifier used after successful login, and the authenticated data retained across regeneration.
+MED {'before': 'Watch how Auth::attempt controls the successful-login branch and where session regeneration is placed. Notice that changing the identifier preserves the session data rather than clearing it.', 'after': 'The clip explains regeneration and data preservation, but not the contrast with invalidate or pre/post identifier verification. The text covers both: retain authenticated data and verify that successful login uses the new identifier.'}
+99 pinia.store_actions
+tb1: Several consumers need the same confirmed shared-state transition.
+tb1: A Pinia action puts that behavior in the store so components call one transition rather than each reproducing it independently.
+ASSESS trace_action_to_consumer_visible_state_change VIS Make the sequence visible: consumer calls store.actionName(input), the action awaits the request, the confirmed result is assigned to this.property, and two consumers reading the same store property observe the changed value.
+MED {'before': 'Watch how the first clip places a task-changing method inside actions, then how the second awaits fetched data and assigns store properties. Distinguish array insertion from property assignment.', 'after': "The first clip lacks property assignment; the second supplies it. Neither demonstrates an argument-bearing asynchronous action, an input-bearing consumer call instead of duplicated logic, or two consumers observing the update. Devspace's text covers these requirements."}
+100 vue_router.auth_navigation_guards
+tb1: A user requests a protected client screen while signed out.
+tb1: A navigation guard can redirect the client to login and preserve the intended destination, but it does not replace server-side API protection.
+ASSESS predict_navigation_outcome_by_session_state,trace_login_redirect_with_preserved_destination,distinguish_client_navigation_from_api_protection VIS Make the requested notes destination, authentication-state branch, login-route exclusion, and preserved redirect query visible. Show server API authentication checks as a separate boundary rather than a consequence of the client navigation decision.
+MED {'before': 'Watch how authentication state and the destination name determine redirects. The clip calls the login route auth; its stored user ID is a client-side indicator, not proof of server authorization.', 'after': 'The clip demonstrates guard registration and login-route exclusion. The text supplies the complete cancel/redirect/allow return rules, independent server authentication checks, and preservation of the intended destination through to.fullPath.'}
+101 laravel.resource_policies
+tb1: An update is allowed only for the resource owner.
+tb1: A model policy expresses that user-and-model decision, and Gate::authorize enforces it before the protected action.
+ASSESS evaluate_owner_and_nonowner_update_permission,trace_policy_selection_and_update_enforcement VIS Make the PostPolicy update comparison and the authorization call before the update visible, annotated with owner and nonowner values for the same post and their allow-or-deny outcomes.
+MED {'before': 'Follow the policy-generation sequence and notice what the model option adds. The clip uses Course and CoursePolicy; Devspace’s ownership example uses Post and PostPolicy. Naming alone does not establish the full discovery rule.', 'after': 'The clip covers generation. The text supplies the user-and-model method contract, strict owner comparison, discovery-or-registration rule, and Gate::authorize enforcement before an update, including the 403 result on denial.'}
+102 sanctum.production_cookie_domains
+tb1: The first-party session model must still fit the deployed SPA and API domains.
+tb1: Production cookie configuration combines stateful classification, session scope, credentialed CORS and actual client credential sending.
+ASSESS check_topology_and_stateful_host,check_session_scope_and_approved_cors_origin,check_https_secure_cookie_setting,check_client_credential_sending VIS Show the supplied HTTPS SPA and API subdomains beneath their shared parent domain. Annotate the SPA host and optional port, approved CORS origin, shared session-cookie scope, HTTPS-only sending and client credential inclusion as distinct requirements.
+MED {'before': "Watch how the SPA host, session domain and credential settings serve different purposes. The clip uses Axios withCredentials=true; in the supplied fetch wrapper, the corresponding setting is credentials: 'include'.", 'after': 'The clip explains domain sharing and credentials, but not approved-origin restriction or HTTPS secure-cookie configuration. The text supplies both and applies the port-retention rule to deployed origins.'}
+103 vue.mutation_screen_synchronization
+tb1: A user saves an edit, and the screen should show what the server confirmed rather than claim an unconfirmed save succeeded.
+tb1: Mutation synchronization ties visible reactive state to the successful request outcome.
+ASSESS identify_confirmed_record_state_update,identify_list_replacement_or_refetch_update,identify_failure_feedback_without_success_update VIS Make the distinction between draft input and confirmed visible state apparent: show the record title and matching list entry before confirmation and after a successful save, alongside a failed-save state that preserves those values and displays error feedback.
+104 api.failure_contracts
+tb1: A failed API request may be unauthenticated, forbidden or missing its resource.
+tb1: The specified failure contract keeps those outcomes distinct in both HTTP status and public JSON body.
+ASSESS distinguish_authentication_authorization_and_not_found_statuses,verify_failure_status_and_json_body_against_contract VIS Show three distinct failure rows—unauthenticated request, denied Gate::authorize permission and missing implicitly bound model—with their respective 401, 403 and 404 statuses and the supplied contract's required JSON fields.
+105 laravel.auth_feature_tests
+tb1: The same protected resource should behave differently for its owner, a non-owner and an anonymous caller.
+tb1: Authentication feature tests arrange those identities explicitly and verify the specified public outcome for each.
+ASSESS distinguish_owner_and_nonowner_outcomes,distinguish_unauthenticated_401_from_forbidden_403,verify_owner_success_status_and_response_json VIS Make the three separate tests visible side by side, showing explicit record ownership, actingAs for each authenticated identity, no actingAs in the anonymous case, and the corresponding success-plus-JSON, 403 and 401 assertions.
+106 laravel_vue.deployment_smoke_check
+tb1: A deployment smoke check should exercise the deployed boundaries, not just show that the SPA opens.
+tb1: Use supplied disposable identities and records so the check can compare real endpoint evidence with the acceptance contract.

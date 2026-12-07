@@ -1,0 +1,50 @@
+61 vue.component_props
+tb1: A child component displays a title owned by its parent.
+tb1: Props provide readonly input to that child.
+tb1: This preserves a clear direction for data flow even when the parent's value changes.
+ASSESS identify_prop_declarations_and_dynamic_bindings,distinguish_readonly_props_from_initial_local_copies,identify_nested_prop_mutation_risks VIS Show the parent's value before and after an update alongside the dynamically bound child title, a static title attribute, and a child-local initial copy. Annotate which values follow the update and show that nested object or array writes can still change parent data.
+62 vue.conditional_rendering
+tb1: A screen should show one of several supplied branches.
+tb1: Vue's v-if family controls whether subtrees exist, whereas v-show keeps an element in the DOM and changes its display.
+tb1: Choose based on the required rendering behavior.
+ASSESS predict_adjacent_conditional_branch_output,distinguish_visible_output_from_dom_presence,predict_initially_false_branch_creation_and_toggle_cost VIS Show the supplied flag's false and true states alongside rendered headings and DOM presence, making branch selection, adjacent alternatives, and the difference between removal and display hiding visible.
+MED {'before': 'In the first clip, follow the adjacent branch conditions. In the second, compare visible output with DOM presence; similar-looking outcomes can result from different rendering mechanisms.', 'after': 'The first clip omits v-show and cost comparisons. The second explains toggle expense but omits branch adjacency, initially-false laziness, and higher initial v-show cost. The text covers these gaps and teaches the complete comparison.'}
+63 vue.keyed_list_rendering
+tb1: A list can reorder while its items contain temporary input or child state.
+tb1: Keys give Vue an item identity for node reuse, rather than leaving that temporary state attached to the wrong position.
+ASSESS identify_stable_unique_primitive_list_keys,determine_state_identity_through_reorder_and_deletion VIS Show Harbour and Market rows with stable ids and temporary input before and after reordering and deletion, contrasting position-based state reuse with state that stays attached to record identity.
+MED {'before': 'Watch how entered surnames behave when the names shuffle. The clip keys rows by unique names; for our records, use the stable item.id identifier instead.', 'after': 'The clip explains misplaced temporary state and excludes nonprimitive keys. The text supplies the exact v-for="item in items" and :key="item.id" syntax; the practice also checks deletion.'}
+64 vue.safe_html_rendering
+tb1: A supplied record contains user-authored text that happens to look like markup.
+tb1: The screen should display that text without treating it as instructions to insert raw HTML or form a component template.
+ASSESS detect_bypassed_escaping_and_markup_injection,identify_interpolation_as_safe_replacement,recognize_untrusted_component_template_execution_risk VIS Make the same supplied value visible as literal markup-like text under interpolation and as interpreted HTML under v-html, alongside the corresponding template code.
+MED {'before': "Compare literal tags with rendered HTML and the injected link. The clip calls interpolation “mustache syntax”; its claim that this “doesn't work” concerns formatting, not safe rendering of untrusted text.", 'after': 'The clip establishes escaping versus raw insertion risk. It does not demonstrate replacing unsafe insertion with interpolation or address untrusted component templates; the text teaches both safeguards.'}
+65 api.field_validation_errors
+tb1: An API form submitted invalid fields and needs structured feedback.
+tb1: Laravel's JSON validation response distinguishes a general message from the errors mapping keyed by field, giving consumers a predictable field-error contract.
+ASSESS map_invalid_fields_to_json_validation_response,identify_normal_validation_failure_trigger,construct_specified_custom_field_error_contract VIS Show an annotated HTTP 422 JSON response that separates the overall message from errors.title and identifies a supplied nested field's dot-notation key. Pair it with the normal validation call and the custom JSON return statement.
+66 eloquent.one_to_many_relationships
+tb1: A parent can have several related child records.
+tb1: In an Eloquent one-to-many relationship, the child's foreign key connects each child to its parent, and the model methods describe both directions of access.
+ASSESS predict_child_records_from_foreign_key_matches,predict_parent_record_from_child_foreign_key VIS Show two posts and two comments, with each comment's post_id connected to the matching posts.id. Annotate the parent-to-children direction with hasMany and $post->comments, and the child-to-parent direction with belongsTo and $comment->post.
+MED {'before': "Watch how user_id connects each child Post to its parent User, then how the parent's posts() method describes that association. Devspace's text uses Post as the parent and Comment as the child.", 'after': "The clip establishes foreign-key placement and the parent method. The text additionally covers custom foreign keys, the child's inverse method, and both directions of record access in the Post–Comment example."}
+67 eloquent.parameterized_queries
+tb1: A query needs a submitted search value without allowing that value to become query structure.
+tb1: Parameter binding keeps values separate from SQL structure, but it does not provide the same mechanism for column names.
+ASSESS detect_unsafe_raw_sql_interpolation,select_a_separately_bound_search_value,distinguish_bound_values_from_trusted_column_names VIS Make the unsafe interpolated search expression and its repaired alternative visible, marking the fixed column and operator as trusted structure and $value as a separately supplied binding.
+MED {'before': 'Watch how raw query examples separate SQL structure from values. The clip’s broad claim about ordinary Eloquent protection should be understood as value-binding protection, not permission to accept arbitrary query structure.', 'after': 'The clip explains raw-expression risks and separate bindings. The text additionally teaches PDO value binding, the ordinary where(column, operator, $value) form, and why column names must come from trusted definitions.'}
+68 eloquent.query_scopes
+tb1: Several operations need the same query constraint.
+tb1: A local Eloquent scope gives that constraint one reusable name while letting callers add further constraints before retrieval.
+ASSESS determine_results_of_scope_composed_with_constraint VIS Show the repeated active constraint in the supplied queries beside the extracted #[Scope] method and revised callers, marking the reusable constraint, additional where constraints, and caller-side get() boundary.
+MED {'before': 'Watch how a repeated article constraint becomes a named local scope without changing results. The clip uses older scope-prefixed syntax; use the text’s Laravel 12 #[Scope] declaration for your implementation.', 'after': 'The clip demonstrates reusable constraints. It does not teach the Laravel 12 attribute declaration or the documented active scope and active()->where(...)->get() form; the text supplies those details.'}
+69 laravel.api_resource_serialization
+tb1: A stored model contains more than the API should expose.
+tb1: An API resource defines the public representation explicitly, connecting model values to chosen output keys rather than automatically publishing every attribute.
+ASSESS detect_internal_field_exposure_in_resource_array,trace_exposed_fields_through_resource_response VIS Make the correspondence visible between the supplied model's title, the explicit title mapping in toArray, and title beneath the outer data key. Mark the protected internal field as absent from both the public array and response.
+MED {'before': "Watch the first clip for explicit model-to-array field selection and the second for returning a resource and observing data wrapping. The second clip's hardcoded role is only an output value.", 'after': 'Neither clip establishes the complete typed toArray signature; the text supplies it. The first also omits returning the resource from a handler and default wrapping, which the second demonstrates and the text explains independently.'}
+70 laravel.resource_controllers
+tb1: A REST resource controller needs bounded actions for the supplied API operations.
+tb1: Laravel's API resource registration maps those actions without adding the create and edit routes used for HTML forms.
+ASSESS match_resource_actions_to_crud_operations,distinguish_api_operations_from_html_form_routes,match_store_behavior_to_creation_contract VIS Make the five API action-to-operation mappings visible alongside the completed store method, highlighting accepted attributes, model creation, public-body construction, and the explicit 201 response.
+MED {'before': 'Watch how the generated methods separate CRUD operations from HTML-form display. The clip discusses full resource registration; Devspace uses API resource registration, which omits the two form routes.', 'after': "The action names establish each method's role. The clip does not explain apiResource's omissions, implement model creation, or return a public JSON body with status 201; the text covers these requirements."}
