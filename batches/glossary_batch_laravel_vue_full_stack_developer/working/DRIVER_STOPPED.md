@@ -41,4 +41,4 @@ llm_azure.ThrottlingError: HTTP 429: {
 } (retry-after 30s)
 
 
-Spend so far $8.64. Fix the cause, then rerun the same command (finished stages are skipped).
+Spend so far $9.00. Fix the cause, then rerun the same command (finished stages are skipped).
